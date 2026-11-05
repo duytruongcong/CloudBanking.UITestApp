@@ -4,6 +4,7 @@ using CloudBanking.Entities;
 using CloudBanking.Flow.Base;
 using CloudBanking.Language;
 using CloudBanking.ShellContainers;
+using CloudBanking.ShellModels;
 using CloudBanking.Utilities;
 using Java.Util;
 using System;
@@ -140,8 +141,8 @@ namespace CloudBanking.UITestApp
 
         void ShowEnterPlanTextPinDialog()
         {
-#if false
-            EnterPlanTextPinDlgData dlgData = new EnterPlanTextPinDlgData();
+#if true
+            EnterPlainTextPinDlgData dlgData = new EnterPlainTextPinDlgData();
             TrasactionCase trasactionCase = TrasactionCase.GiftCard;
 
             dlgData.Amount = 13800;
@@ -381,19 +382,19 @@ namespace CloudBanking.UITestApp
 
         void ShowRemoveSurchargeDialog()
         {
-#if false
+#if true
             SurchargeConfirmationDlgData dlgSurchargeConfirmData = new SurchargeConfirmationDlgData();
 
             dlgSurchargeConfirmData.pInitProcessData = new ShellInitProcessData() 
             { 
-                lSurChargeFee = 6800,
-                lAccountSurChargeFee = 3000,
+                lPurchaseSurchargeFee = 6800,
+                lCashOutSurchargeFee = 3000,
                 lCashOutFee = 7800
             };
 
             dlgSurchargeConfirmData.iCardType = CARDTYPE.CARD_AMEX;
 
-            dlgSurchargeConfirmData.wszCurrencyCode = GlobalData.GlobalCurrency.wszCurrencyCode;
+            dlgSurchargeConfirmData.wszCurrencyCode = "USD";
 
             dlgSurchargeConfirmData.iAccountTypeCode = AccountType.ACCOUNT_TYPE_UNKNOWN;
 
@@ -710,7 +711,7 @@ namespace CloudBanking.UITestApp
 
         void ShowGiftCardActionOptions()
         {
-#if true
+#if false
             var dialogData = new SelFncDlgData
             {
                 iPage = 1,

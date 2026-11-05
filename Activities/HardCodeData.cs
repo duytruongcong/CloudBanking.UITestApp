@@ -12,6 +12,7 @@ using CloudBanking.Utilities;
 using Plugin.CurrentActivity;
 using System.Text;
 using static Android.Icu.Text.CaseMap;
+using static AndroidX.ExifInterface.Media.ExifInterface;
 using static CloudBanking.Entities.RefundReasonDlgData;
 using static CloudBanking.Utilities.UtilEnum;
 using AccountType = CloudBanking.Entities.AccountType;
@@ -30,90 +31,90 @@ namespace CloudBanking.UITestApp
 
             //03 cases for print stage
             //PrintStage printStage = PrintStage.PrintPrompt;
-            //PrintStage printStage = PrintStage.PrintComplete;
+            //PrintStage printStage = PrintStage.Printing;
             PrintStage printStage = PrintStage.PrintComplete;
 
             switch (transactionCase)
             {
-                case TrasactionCase.GiftRechargeOne:
-                    DlgData.PrintStage = printStage;
-                    DlgData.HeaderTitleStringId = StringIds.STRING_GIFT_CARD;
-                    DlgData.lpszAboveMainString = StringIds.STRING_RECHARGE.GetString().ToUpperInvariant();
-                    DlgData.IdBitmap = GlobalResource.MB_ICONAPPROVAL_BMP;
-                    DlgData.lszMainString = Localize.GetString(StringIds.STRING_ACCEPTED);
-                    DlgData.lPurchaseApproval = 11000;
-                    DlgData.fApproved = true;
-                    DlgData.lpszThirdResult = Localize.GetString(StringIds.STRING_PRINT_MERCHANT_COPY);
-                    DlgData.FunctionType = FunctionType.GiftReload;
-                    break;
+                //case TrasactionCase.GiftRechargeOne:
+                //    DlgData.PrintStage = printStage;
+                //    DlgData.HeaderTitleStringId = StringIds.STRING_GIFT_CARD;
+                //    DlgData.lpszAboveMainString = StringIds.STRING_RECHARGE.GetString().ToUpperInvariant();
+                //    DlgData.IdBitmap = GlobalResource.MB_ICONAPPROVAL_BMP;
+                //    DlgData.lszMainString = Localize.GetString(StringIds.STRING_ACCEPTED);
+                //    DlgData.lPurchaseApproval = 11000;
+                //    DlgData.fApproved = true;
+                //    DlgData.lpszThirdResult = Localize.GetString(StringIds.STRING_PRINT_MERCHANT_COPY);
+                //    DlgData.FunctionType = FunctionType.GiftReload;
+                //    break;
 
-                case TrasactionCase.GiftRechargeTwo:
-                    DlgData.PrintStage = printStage;
-                    DlgData.HeaderTitleStringId = StringIds.STRING_RECHARGE_PAYMENT;
-                    DlgData.lpszAboveMainString = StringIds.STRING_RECHARGE_PAYMENT.GetString().ToUpperInvariant();
-                    DlgData.IdBitmap = GlobalResource.MB_ICONAPPROVAL_BMP;
-                    DlgData.lszMainString = Localize.GetString(StringIds.STRING_ACCEPTED);
-                    DlgData.lpszThirdResult = Localize.GetString(StringIds.STRING_PRINT_MERCHANT_COPY);
-                    DlgData.lPurchaseApproval = 11000;
-                    DlgData.fApproved = true;
-                    DlgData.FunctionType = FunctionType.GiftReload;
-                    DlgData.FullBottomBtnStringId = StringIds.STRING_RECHARGE_GIFT_CARD;
-                    break;
+                //case TrasactionCase.GiftRechargeTwo:
+                //    DlgData.PrintStage = printStage;
+                //    DlgData.HeaderTitleStringId = StringIds.STRING_RECHARGE_PAYMENT;
+                //    DlgData.lpszAboveMainString = StringIds.STRING_RECHARGE_PAYMENT.GetString().ToUpperInvariant();
+                //    DlgData.IdBitmap = GlobalResource.MB_ICONAPPROVAL_BMP;
+                //    DlgData.lszMainString = Localize.GetString(StringIds.STRING_ACCEPTED);
+                //    DlgData.lpszThirdResult = Localize.GetString(StringIds.STRING_PRINT_MERCHANT_COPY);
+                //    DlgData.lPurchaseApproval = 11000;
+                //    DlgData.fApproved = true;
+                //    DlgData.FunctionType = FunctionType.GiftReload;
+                //    DlgData.FullBottomBtnStringId = StringIds.STRING_RECHARGE_GIFT_CARD;
+                //    break;
 
-                case TrasactionCase.GiftActiveRecharge_accepted:
-                    DlgData.PrintStage = printStage;
-                    DlgData.HeaderTitleStringId = StringIds.STRING_GIFT_CARD;
-                    DlgData.lpszAboveMainString = StringIds.STRING_GIFT_CARD_ACTIVATE;
-                    DlgData.IdBitmap = GlobalResource.MB_ICONAPPROVAL_BMP;
-                    DlgData.lszMainString = Localize.GetString(StringIds.STRING_ACCEPTED);
-                    DlgData.lpszThirdResult = Localize.GetString(StringIds.STRING_PRINT_MERCHANT_COPY);
-                    DlgData.fApproved = true;
-                    DlgData.fShowSingleAction = true;
-                    DlgData.SingleActionStringId = StringIds.STRING_RECHARGE;
-                    break;
+                //case TrasactionCase.GiftActiveRecharge_accepted:
+                //    DlgData.PrintStage = printStage;
+                //    DlgData.HeaderTitleStringId = StringIds.STRING_GIFT_CARD;
+                //    DlgData.lpszAboveMainString = StringIds.STRING_GIFT_CARD_ACTIVATE;
+                //    DlgData.IdBitmap = GlobalResource.MB_ICONAPPROVAL_BMP;
+                //    DlgData.lszMainString = Localize.GetString(StringIds.STRING_ACCEPTED);
+                //    DlgData.lpszThirdResult = Localize.GetString(StringIds.STRING_PRINT_MERCHANT_COPY);
+                //    DlgData.fApproved = true;
+                //    DlgData.fShowSingleAction = true;
+                //    DlgData.SingleActionStringId = StringIds.STRING_RECHARGE;
+                //    break;
 
-                case TrasactionCase.GiftActiveRecharge_declined:
-                    DlgData.PrintStage = printStage;
-                    DlgData.HeaderTitleStringId = StringIds.STRING_GIFT_CARD;
-                    DlgData.lpszAboveMainString = StringIds.STRING_GIFT_CARD_ACTIVATE;
-                    DlgData.IdBitmap = GlobalResource.MB_ICONDECLINED_BMP;
-                    DlgData.lszMainString = Localize.GetString(StringIds.STRING_EMVSTD_DECLINED);
-                    DlgData.lpszResult = Localize.GetString(StringIds.STRING_TRANSACTIONCANCELLED).ToUpperInvariant();
-                    DlgData.lpszThirdResult = Localize.GetString(StringIds.STRING_PRINT_MERCHANT_COPY);
-                    DlgData.fApproved = false;
-                    break;
+                //case TrasactionCase.GiftActiveRecharge_declined:
+                //    DlgData.PrintStage = printStage;
+                //    DlgData.HeaderTitleStringId = StringIds.STRING_GIFT_CARD;
+                //    DlgData.lpszAboveMainString = StringIds.STRING_GIFT_CARD_ACTIVATE;
+                //    DlgData.IdBitmap = GlobalResource.MB_ICONDECLINED_BMP;
+                //    DlgData.lszMainString = Localize.GetString(StringIds.STRING_EMVSTD_DECLINED);
+                //    DlgData.lpszResult = Localize.GetString(StringIds.STRING_TRANSACTIONCANCELLED).ToUpperInvariant();
+                //    DlgData.lpszThirdResult = Localize.GetString(StringIds.STRING_PRINT_MERCHANT_COPY);
+                //    DlgData.fApproved = false;
+                //    break;
 
-                case TrasactionCase.GiftActive_accepted:
-                    DlgData.PrintStage = printStage;
-                    DlgData.HeaderTitleStringId = StringIds.STRING_GIFT_CARD;
-                    DlgData.lpszAboveMainString = StringIds.STRING_GIFT_CARD_ACTIVATE;
-                    DlgData.IdBitmap = GlobalResource.MB_ICONAPPROVAL_BMP;
-                    DlgData.lszMainString = Localize.GetString(StringIds.STRING_ACCEPTED);
-                    DlgData.lpszThirdResult = Localize.GetString(StringIds.STRING_PRINT_MERCHANT_COPY);
-                    DlgData.fApproved = true;
-                    DlgData.fShowSingleAction = false;
-                    DlgData.SingleActionStringId = StringIds.STRING_RECHARGE;
-                    break;
+                //case TrasactionCase.GiftActive_accepted:
+                //    DlgData.PrintStage = printStage;
+                //    DlgData.HeaderTitleStringId = StringIds.STRING_GIFT_CARD;
+                //    DlgData.lpszAboveMainString = StringIds.STRING_GIFT_CARD_ACTIVATE;
+                //    DlgData.IdBitmap = GlobalResource.MB_ICONAPPROVAL_BMP;
+                //    DlgData.lszMainString = Localize.GetString(StringIds.STRING_ACCEPTED);
+                //    DlgData.lpszThirdResult = Localize.GetString(StringIds.STRING_PRINT_MERCHANT_COPY);
+                //    DlgData.fApproved = true;
+                //    DlgData.fShowSingleAction = false;
+                //    DlgData.SingleActionStringId = StringIds.STRING_RECHARGE;
+                //    break;
 
-                case TrasactionCase.BalanceInquire:
-                    DlgData.PrintStage = printStage;
-                    DlgData.HeaderTitleStringId = StringIds.STRING_BALANCE_ENQUIRY;
-                    DlgData.lpszAboveMainString = StringIds.STRING_RECHARGE_PAYMENT.GetString().ToUpperInvariant();
-                    DlgData.IdBitmap = GlobalResource.MB_ICONAPPROVAL_BMP;
-                    DlgData.lszMainString = Localize.GetString(StringIds.STRING_ACCEPTED);
-                    DlgData.lPurchaseApproval = 11000;
-                    DlgData.lpszThirdResult = Localize.GetString(StringIds.STRING_PRINT_MERCHANT_COPY);
-                    DlgData.fApproved = true;
-                    DlgData.FunctionType = FunctionType.BalanceInquire;
+                //case TrasactionCase.BalanceInquire:
+                //    DlgData.PrintStage = printStage;
+                //    DlgData.HeaderTitleStringId = StringIds.STRING_BALANCE_ENQUIRY;
+                //    DlgData.lpszAboveMainString = StringIds.STRING_RECHARGE_PAYMENT.GetString().ToUpperInvariant();
+                //    DlgData.IdBitmap = GlobalResource.MB_ICONAPPROVAL_BMP;
+                //    DlgData.lszMainString = Localize.GetString(StringIds.STRING_ACCEPTED);
+                //    DlgData.lPurchaseApproval = 11000;
+                //    DlgData.lpszThirdResult = Localize.GetString(StringIds.STRING_PRINT_MERCHANT_COPY);
+                //    DlgData.fApproved = true;
+                //    DlgData.FunctionType = FunctionType.BalanceInquire;
 
-                    DlgData.fShowBalanceDetails = true;
-                    DlgData.BalancePrimaryTitleStringId = StringIds.STRING_LEDGER_BALANCE;
-                    DlgData.BalancePrimaryTypeStringId = StringIds.STRING_DEBIT;
-                    DlgData.BalancePrimaryValue = 13800;
-                    DlgData.BalanceSecondaryTitleStringId = StringIds.STRING_CLEARED_FUNDS_BALANCE;
-                    DlgData.BalanceSecondaryTypeStringId = StringIds.STRING_CREDIT;
-                    DlgData.BalanceSecondaryValue = 11000;
-                    break;
+                //    DlgData.fShowBalanceDetails = true;
+                //    DlgData.BalancePrimaryTitleStringId = StringIds.STRING_LEDGER_BALANCE;
+                //    DlgData.BalancePrimaryTypeStringId = StringIds.STRING_DEBIT;
+                //    DlgData.BalancePrimaryValue = 13800;
+                //    DlgData.BalanceSecondaryTitleStringId = StringIds.STRING_CLEARED_FUNDS_BALANCE;
+                //    DlgData.BalanceSecondaryTypeStringId = StringIds.STRING_CREDIT;
+                //    DlgData.BalanceSecondaryValue = 11000;
+                //    break;
 
                 case TrasactionCase.PreAuthCancel:
                     DlgData.PrintStage = printStage;
@@ -368,7 +369,6 @@ namespace CloudBanking.UITestApp
         private void ShowRequestCardDialog(DialogCase caseDialog)
         {
 #if true
-            bool fMultitender = true;
             var RequestDlgData = new RequestCardDlgData();
             var pInitProcessData = new ShellInitProcessData()
             {
@@ -392,7 +392,6 @@ namespace CloudBanking.UITestApp
             };
 
             RequestDlgData.fNoPresentCard = true;// change to show difference case
-            RequestDlgData.RequestCardScreenType = RequestCardScreenType.Mixture;
             RequestDlgData.pInitProcessData = pInitProcessData;
             //RequestDlgData.fMultiplePayments = false;
             RequestDlgData.fCanCancel = true;
@@ -407,7 +406,7 @@ namespace CloudBanking.UITestApp
             RequestDlgData.fShowMenu = true;
             RequestDlgData.IsAccessibilityFlowEnabled = false;
             RequestDlgData.IsInAccessibilityMode = false;
-            //RequestDlgData.lszSurcharge = StringIds.STRING_SURCHARGE_MAY_APPLY;
+            RequestDlgData.lszSurcharge = StringIds.STRING_SURCHARGE_MAY_APPLY;
             RequestDlgData.lszSurcharge = StringIds.STRING_SURCHARGE_CREDIT___DEBIT_FEES_APPLY;
             RequestDlgData.ErrorMessageId = StringIds.STRING_CANNOTREADCARD;
             //RequestDlgData.fMultiTender = false;
@@ -485,21 +484,21 @@ namespace CloudBanking.UITestApp
                     RequestDlgData.fShowCardAnimation = true;
                     //RequestDlgData.PresentCardAnimFileName = GlobalConstants.PRESENT_CARD_LOTTIE_INSERT_SWIPE;
 
-                    //RequestDlgData.FirstTenderType = new ButtonData()
-                    //{
-                    //    Command = TransResponse.APPCOMMAND_ALI_PAY,
-                    //    IconHorizontal = IconIds.ICON_ALIPAY_HORIZONTAL_LOGO,
-                    //    Icon = IconIds.VECTOR_ALI_PAY,
-                    //    Title = StringIds.STRING_ALIPAY
-                    //};
+                    RequestDlgData.FirstTenderType = new ButtonData()
+                    {
+                        Command = TransResponse.APPCOMMAND_ALI_PAY,
+                        IconHorizontal = IconIds.ICON_ALIPAY_HORIZONTAL_LOGO,
+                        Icon = IconIds.VECTOR_ALI_PAY,
+                        Title = StringIds.STRING_ALIPAY
+                    };
 
-                    //RequestDlgData.SecondTenderType = new ButtonData()
-                    //{
-                    //    Command = TransResponse.APPCOMMAND_WE_PAY,
-                    //    IconHorizontal = IconIds.ICON_WECHAT_HORIZONTAL_LOGO,
-                    //    Icon = IconIds.VECTOR_WECHAT,
-                    //    Title = StringIds.STRING_WECHAT_PAY
-                    //};
+                    RequestDlgData.SecondTenderType = new ButtonData()
+                    {
+                        Command = TransResponse.APPCOMMAND_WE_PAY,
+                        IconHorizontal = IconIds.ICON_WECHAT_HORIZONTAL_LOGO,
+                        Icon = IconIds.VECTOR_WECHAT,
+                        Title = StringIds.STRING_WECHAT_PAY
+                    };
 
                     break;
 
@@ -522,28 +521,28 @@ namespace CloudBanking.UITestApp
                     RequestDlgData.fShowCardAnimation = true;
                     //RequestDlgData.PresentCardAnimFileName = GlobalConstants.PRESENT_CARD_LOTTIE_INSERT_TAP;
 
-                    //RequestDlgData.OtherPayment = new ButtonData()
-                    //{
-                    //    Icon = IconIds.VECTOR_OTHER_PAYMENTS,
-                    //    Title = StringIds.STRING_OTHER_PAYMENTS,
-                    //};
+                    RequestDlgData.OtherPayment = new ButtonData()
+                    {
+                        Icon = IconIds.VECTOR_OTHER_PAYMENTS,
+                        Title = StringIds.STRING_OTHER_PAYMENTS,
+                    };
 
-                    //RequestDlgData.FirstTenderType = new ButtonData()
-                    //{
-                    //    Command = GlobalResource.MANUAL_BUTTON,
-                    //    Title = StringIds.STRING_MANUAL_ENTER,
-                    //    CommandLang = StringIds.STRING_MANUAL_ENTER,
-                    //    IconHorizontal = IconIds.ICON_MANUAL_TEXT,
-                    //    Icon = IconIds.VECTOR_MANUAL_CARD
-                    //};
+                    RequestDlgData.FirstTenderType = new ButtonData()
+                    {
+                        Command = GlobalResource.MANUAL_BUTTON,
+                        Title = StringIds.STRING_MANUAL_ENTER,
+                        CommandLang = StringIds.STRING_MANUAL_ENTER,
+                        IconHorizontal = IconIds.ICON_MANUAL_TEXT,
+                        Icon = IconIds.VECTOR_MANUAL_CARD
+                    };
 
-                    //RequestDlgData.SecondTenderType = new ButtonData()
-                    //{
-                    //    Command = TransResponse.APPCOMMAND_MULTI_TENDER_PAY,
-                    //    IconHorizontal = IconIds.ICON_MULTI_TENDER_TEXT,
-                    //    Icon = IconIds.VECTOR_MENU_MULTI_TENDER,
-                    //    Title = StringIds.STRING_MULTI_TENDER,
-                    //};
+                    RequestDlgData.SecondTenderType = new ButtonData()
+                    {
+                        Command = TransResponse.APPCOMMAND_MULTI_TENDER_PAY,
+                        IconHorizontal = IconIds.ICON_MULTI_TENDER_TEXT,
+                        Icon = IconIds.VECTOR_MENU_MULTI_TENDER,
+                        Title = StringIds.STRING_MULTI_TENDER,
+                    };
 
                     break;
 
@@ -589,29 +588,29 @@ namespace CloudBanking.UITestApp
                     RequestDlgData.fShowCardAnimation = true;
                     //RequestDlgData.PresentCardAnimFileName = GlobalConstants.PRESENT_CARD_LOTTIE_INSERT;
 
-                    //RequestDlgData.OtherPayment = new ButtonData()
-                    //{
-                    //    Icon = IconIds.VECTOR_OTHER_PAYMENTS,
-                    //    Title = StringIds.STRING_OTHER_PAYMENTS,
-                    //};
+                    RequestDlgData.OtherPayment = new ButtonData()
+                    {
+                        Icon = IconIds.VECTOR_OTHER_PAYMENTS,
+                        Title = StringIds.STRING_OTHER_PAYMENTS,
+                    };
 
-                    //RequestDlgData.FirstTenderType = new ButtonData()
-                    //{
-                    //    Command = GlobalResource.MSR_READER_ENABLED_BUTTON,
-                    //    Title = true ? StringIds.STRING_SWIPE_OR_MANUAL : StringIds.STRING_SWIPECARD,
-                    //    CommandLang = true ? StringIds.STRING_SWIPE_OR_MANUAL : StringIds.STRING_SWIPECARD,
-                    //    Icon = IconIds.VECTOR_MANUAL_CARD,
-                    //    IconHorizontal = true ? IconIds.ICON_SWIPE_OR_MANUAL_TEXT : IconIds.ICON_SWIPE_CARD_TEXT,
-                    //};
+                    RequestDlgData.FirstTenderType = new ButtonData()
+                    {
+                        Command = GlobalResource.MSR_READER_ENABLED_BUTTON,
+                        Title = true ? StringIds.STRING_SWIPE_OR_MANUAL : StringIds.STRING_SWIPECARD,
+                        CommandLang = true ? StringIds.STRING_SWIPE_OR_MANUAL : StringIds.STRING_SWIPECARD,
+                        Icon = IconIds.VECTOR_MANUAL_CARD,
+                        IconHorizontal = true ? IconIds.ICON_SWIPE_OR_MANUAL_TEXT : IconIds.ICON_SWIPE_CARD_TEXT,
+                    };
 
-                    //RequestDlgData.SecondTenderType = new ButtonData()
-                    //{
-                    //    Command = GlobalResource.MSR_READER_ENABLED_BUTTON,
-                    //    Title = false ? StringIds.STRING_SWIPE_OR_MANUAL : StringIds.STRING_SWIPECARD,
-                    //    CommandLang = false ? StringIds.STRING_SWIPE_OR_MANUAL : StringIds.STRING_SWIPECARD,
-                    //    Icon = IconIds.VECTOR_MANUAL_CARD,
-                    //    IconHorizontal = false ? IconIds.ICON_SWIPE_OR_MANUAL_TEXT : IconIds.ICON_SWIPE_CARD_TEXT,
-                    //};
+                    RequestDlgData.SecondTenderType = new ButtonData()
+                    {
+                        Command = GlobalResource.MSR_READER_ENABLED_BUTTON,
+                        Title = false ? StringIds.STRING_SWIPE_OR_MANUAL : StringIds.STRING_SWIPECARD,
+                        CommandLang = false ? StringIds.STRING_SWIPE_OR_MANUAL : StringIds.STRING_SWIPECARD,
+                        Icon = IconIds.VECTOR_MANUAL_CARD,
+                        IconHorizontal = false ? IconIds.ICON_SWIPE_OR_MANUAL_TEXT : IconIds.ICON_SWIPE_CARD_TEXT,
+                    };
 
                     break;
 
@@ -636,27 +635,27 @@ namespace CloudBanking.UITestApp
                     RequestDlgData.fShowCardAnimation = true;
                     //RequestDlgData.PresentCardAnimFileName = GlobalConstants.PRESENT_CARD_LOTTIE_SWIPE_TAP;
 
-                    //RequestDlgData.OtherPayment = new ButtonData()
-                    //{
-                    //    Icon = IconIds.VECTOR_OTHER_PAYMENTS,
-                    //    Title = StringIds.STRING_OTHER_PAYMENTS,
-                    //};
+                    RequestDlgData.OtherPayment = new ButtonData()
+                    {
+                        Icon = IconIds.VECTOR_OTHER_PAYMENTS,
+                        Title = StringIds.STRING_OTHER_PAYMENTS,
+                    };
 
-                    //RequestDlgData.FirstTenderType = new ButtonData()
-                    //{
-                    //    Command = TransResponse.APPCOMMAND_CENTRA_PAY,
-                    //    IconHorizontal = IconIds.ICON_CENTRALPAY_TEXT,
-                    //    Icon = IconIds.VECTOR_OTHERPAY_CENTRAPAY,
-                    //    Title = StringIds.STRING_CENTRAPAY,
-                    //};
+                    RequestDlgData.FirstTenderType = new ButtonData()
+                    {
+                        Command = TransResponse.APPCOMMAND_CENTRA_PAY,
+                        IconHorizontal = IconIds.ICON_CENTRALPAY_TEXT,
+                        Icon = IconIds.VECTOR_OTHERPAY_CENTRAPAY,
+                        Title = StringIds.STRING_CENTRAPAY,
+                    };
 
-                    //RequestDlgData.SecondTenderType = new ButtonData()
-                    //{
-                    //    Command = TransResponse.APPCOMMAND_GIFT_CARD_PAY,
-                    //    IconHorizontal = IconIds.ICON_EPAY_TEXT,
-                    //    Icon = IconIds.ICON_EPAY_PRODUCTS,
-                    //    Title = StringIds.STRING_EZIPAY_UPCASE,
-                    //};
+                    RequestDlgData.SecondTenderType = new ButtonData()
+                    {
+                        Command = TransResponse.APPCOMMAND_GIFT_CARD_PAY,
+                        IconHorizontal = IconIds.ICON_EPAY_TEXT,
+                        Icon = IconIds.ICON_EPAY_PRODUCTS,
+                        Title = StringIds.STRING_EZIPAY_UPCASE,
+                    };
 
                     break;
 
@@ -679,19 +678,19 @@ namespace CloudBanking.UITestApp
                     RequestDlgData.fShowCardAnimation = true;
                     //RequestDlgData.PresentCardAnimFileName = GlobalConstants.PRESENT_CARD_LOTTIE_TAP;
 
-                    //RequestDlgData.OtherPayment = new ButtonData()
-                    //{
-                    //    Icon = IconIds.VECTOR_OTHER_PAYMENTS,
-                    //    Title = StringIds.STRING_OTHER_PAYMENTS,
-                    //};
+                    RequestDlgData.OtherPayment = new ButtonData()
+                    {
+                        Icon = IconIds.VECTOR_OTHER_PAYMENTS,
+                        Title = StringIds.STRING_OTHER_PAYMENTS,
+                    };
 
-                    //RequestDlgData.FirstTenderType = new ButtonData()
-                    //{
-                    //    Command = TransResponse.APPCOMMAND_ALI_PAY,
-                    //    IconHorizontal = IconIds.ICON_ALIPAY_HORIZONTAL_LOGO,
-                    //    Icon = IconIds.ICON_ALIPAY_WITH_BOTTOM_TEXT,
-                    //    Title = string.Empty
-                    //};
+                    RequestDlgData.FirstTenderType = new ButtonData()
+                    {
+                        Command = TransResponse.APPCOMMAND_ALI_PAY,
+                        IconHorizontal = IconIds.ICON_ALIPAY_HORIZONTAL_LOGO,
+                        Icon = IconIds.ICON_ALIPAY_WITH_BOTTOM_TEXT,
+                        Title = string.Empty
+                    };
 
                     break;
 
@@ -759,52 +758,52 @@ namespace CloudBanking.UITestApp
             RequestDlgData.szTotalTitle = totalTitleId;
 
             //RequestDlgData.RequestCardScreenType = RequestCardScreenType.OnlyPresentCard;
-            //RequestDlgData.RequestCardScreenType = RequestCardScreenType.Mixture;
+            RequestDlgData.RequestCardScreenType = RequestCardScreenType.Mixture;
             //RequestDlgData.RequestCardScreenType = RequestCardScreenType.NoPresentCard;
 
-            //var menuItems = new List<MenuDlgData>()
-            //{
-            //};
-
-            //if (true)
-            //{
-            //    menuItems.Add(new MenuDlgData()
-            //    {
-            //        Command = TransResponse.APPCOMMAND_CENTRA_PAY,
-            //        TitleId = StringIds.STRING_CENTRAPAY,
-            //        IconName = IconIds.VECTOR_OTHERPAY_CENTRAPAY
-            //    });
-            //}
-
-            //if (true)
-            //{
-            //    menuItems.Add(new MenuDlgData()
-            //    {
-            //        Command = TransResponse.APPCOMMAND_GIFT_CARD_PAY,
-            //        TitleId = "Ezipay",
-            //        IconName = IconIds.VECTOR_OTHERPAY_EZIPAY
-            //    });
-            //}
-
-            //List<MerchantCreditCardsAccepted> _creditCardsAccepteds = new List<MerchantCreditCardsAccepted>();
-            //List<MerchantDebitCardsAccepted> _debitCardAccepteds = new List<MerchantDebitCardsAccepted>();
-
-            //DialogBuilder.Show(IShellDialog.REQUEST_CARD_DIALOG, StringIds.STRING_PAYMENT_METHODS, (iResult, args) =>
-            //{
-
-            //}, true, false, RequestDlgData, menuItems, _creditCardsAccepteds, _debitCardAccepteds);
-
-            var requestCardDialog = new RequestCardDialog(StringIds.STRING_PAYMENT_METHODS, (iResult, args) =>
+            var menuItems = new List<MenuDlgData>()
             {
-            }, RequestDlgData);
+            };
+
+            if (true)
+            {
+                menuItems.Add(new MenuDlgData()
+                {
+                    Command = TransResponse.APPCOMMAND_CENTRA_PAY,
+                    TitleId = StringIds.STRING_CENTRAPAY,
+                    IconName = IconIds.VECTOR_OTHERPAY_CENTRAPAY
+                });
+            }
+
+            if (true)
+            {
+                menuItems.Add(new MenuDlgData()
+                {
+                    Command = TransResponse.APPCOMMAND_GIFT_CARD_PAY,
+                    TitleId = "Ezipay",
+                    IconName = IconIds.VECTOR_OTHERPAY_EZIPAY
+                });
+            }
+
+            List<MerchantCreditCardsAccepted> _creditCardsAccepteds = new List<MerchantCreditCardsAccepted>();
+            List<MerchantDebitCardsAccepted> _debitCardAccepteds = new List<MerchantDebitCardsAccepted>();
+
+            DialogBuilder.Show(IShellDialog.REQUEST_CARD_DIALOG, StringIds.STRING_PAYMENT_METHODS, (iResult, args) =>
+            {
+
+            }, true, false, RequestDlgData, menuItems, _creditCardsAccepteds, _debitCardAccepteds);
+
+            //var requestCardDialog = new RequestCardDialog(StringIds.STRING_PAYMENT_METHODS, (iResult, args) =>
+            //{
+            //}, RequestDlgData);
 
             ////comment out
             //var requestCardDialog = new AnimatedRequestCardDialog(StringIds.STRING_PAYMENT_METHODS, (iResult, args) =>
             //{
             //}, RequestDlgData);
 
-            requestCardDialog.DialogStyle = DialogStyle.FULLSCREEN;
-            requestCardDialog.Show(this);
+            //requestCardDialog.DialogStyle = DialogStyle.FULLSCREEN;
+            //requestCardDialog.Show(this);
 #endif
         }
 
@@ -1021,7 +1020,7 @@ namespace CloudBanking.UITestApp
 
         private void ShowDynamicOptionDialog(DialogCase caseDialog)
         {
-#if false
+#if true
             var generalType = new List<GenericType>();
 
             var item1 = new GenericType();
@@ -1122,7 +1121,7 @@ namespace CloudBanking.UITestApp
             //ACCOUNT SELECTION CHQ / SAV / CRD is the normal account selection order in NZ
             var sortedGeneralType = generalType.OrderBy(p => p.Id == AccountType.ACCOUNT_TYPE_CHEQUE ? 0 : p.Id == AccountType.ACCOUNT_TYPE_SAVINGS ? 1 : 2).ToList();
 
-            var dynamicOptionDialog = new ShellUI.DynamicOptionDialog(StringIds.STRING_ACCOUNT_TYPES, null, sortedGeneralType, string.Empty, bottomButtonId, bottomButtonStringId);
+            var dynamicOptionDialog = new CloudBanking.UI.DynamicOptionDialog(StringIds.STRING_ACCOUNT_TYPES, null, sortedGeneralType, bottomButtonId, bottomButtonStringId, true);
             dynamicOptionDialog.DialogStyle = DialogStyle.FULLSCREEN;
             dynamicOptionDialog.Show(this);
 #endif
@@ -1382,7 +1381,7 @@ namespace CloudBanking.UITestApp
 
         private void ShowProcessMessageDialog(DialogCase caseDialog)
         {
-#if false
+#if true
             var pProcessingData = new ProcessingData();
 
             pProcessingData.fAutoClose = true;
@@ -1408,7 +1407,7 @@ namespace CloudBanking.UITestApp
                     pProcessingData.hTextOne = Localize.GetString(StringIds.STRING_EMV_PROCESSINGNOW);
                     pProcessingData.hTextTwo = "";
                     pProcessingData.hTextThree = "";
-                    //pProcessingData.cancelText = StringIds.STRING_CANCEL;
+                    pProcessingData.cancelText = StringIds.STRING_CANCEL;
                     break;
 
                 case DialogCase.CASE2:
@@ -1545,18 +1544,22 @@ namespace CloudBanking.UITestApp
 
         private void ShowCancelPreAuthConfirmDialog()
         {
-#if false
-            var data = new CancelPreAuthComfirmDlgData()
+#if true
+            var data = new PreAuthConfirmDlgData()
             {
                 lAmount = 488,
                 AuthCode = "287635",
-                CardInfo = $"{Localize.GetString(StringIds.STRING_CARDTYPE_VISA)} {Localize.GetString(StringIds.STRING_CREDIT)} **** 8770"
-                //CardType = string.Format("{0} {1}", Localize.GetString(StringIds.STRING_CARDTYPE_VISA), Localize.GetString(StringIds.STRING_CREDIT)),
-                //CardNumber = $"**** 8770"
+                CardType = string.Format("{0} {1}", Localize.GetString(StringIds.STRING_CARDTYPE_VISA), Localize.GetString(StringIds.STRING_CREDIT)),
+                TopTitle = Localize.GetString(StringIds.STRING_EXTEND_PRE_AUTH_UPCASE),
+                Message = Localize.GetString(StringIds.STRING_DO_YOU_WANT_TO_EXTEND_PRE_AUTH_28_DAYS),
+                IconId = IconIds.VECTOR_EXTEND_PREAUTH_WITHOUT_BG,
+                LeftButtonTitleId = StringIds.STRING_CANCEL,
+                RightButtonTitleId = StringIds.STRING_EXTEND_PRE_AUTH
             };
             
             DialogBuilder.Show(IPayDialog.PREAUTH_CANCEL_CONFIRM_DIALOG, StringIds.STRING_CANCEL_PRE_AUTH, (iResult, args) =>
             {
+                //CancelPreAuthConfirmDialog
             }, true, false, data);
 #endif
         }
@@ -1570,7 +1573,7 @@ namespace CloudBanking.UITestApp
 
         private void ShowSelectMoto()
         {
-#if false
+#if true
             //hardcode dialog here
             var generalType = new List<GenericType>()
             {
@@ -1588,7 +1591,7 @@ namespace CloudBanking.UITestApp
                 },
             };
 
-            var dialog3 = new ShellUI.DynamicOptionDialog(StringIds.STRING_MOTO_TRANSACTIONS, null, generalType, StringIds.STRING_MOTO);
+            var dialog3 = new BaseControl.DynamicOptionDialog(StringIds.STRING_MOTO_TRANSACTIONS, null, generalType, StringIds.STRING_MOTO);
             dialog3.DialogStyle = DialogStyle.FULLSCREEN;
             dialog3.Show(this);
 #endif
@@ -1692,7 +1695,6 @@ namespace CloudBanking.UITestApp
             {
                 plAmount = 13800,
                 fShowReference = fReferenceEnable,
-                //EntryAmountTitleId = DialogBuilder.IsSmallScreen ? StringIds.STRING_PRE_AUTH : StringIds.STRING_PRE_AUTH_AMOUNT
                 EntryAmountTitleId = StringIds.STRING_PRE_AUTH_AMOUNT
             };
 
@@ -1734,6 +1736,15 @@ namespace CloudBanking.UITestApp
             };
 
             FindPurchaseOptionDlgData dlgData = new FindPurchaseOptionDlgData();
+            dlgData.fQrCode = true;
+            dlgData.fCardSearch = true;
+            dlgData.fShowCardSearch = true;
+            dlgData.fAdvancedSearch = true;
+            dlgData.fViewList = true;
+            dlgData.fManualFinalCompletion = true;
+            dlgData.ProcessorName = "Worldline";
+            dlgData.IsShowTopTitle = true;
+            dlgData.ProcessorLogo = IconIds.VECTOR_OTHERPAY_CENTRAPAY;
 
             dlgData.Items.Add(new InputAmountEditModel()
             {
@@ -1853,16 +1864,16 @@ namespace CloudBanking.UITestApp
 
         private void PreAuthItemGetNewAmount(DialogCase caseDialog)
         {
-#if false
+#if true
             RecordViewModel selectedPayment = new RecordViewModel();
             selectedPayment.iCardType = CARDTYPE.CARD_AMEX;
             selectedPayment.iAccountTypeCode = AccountType.ACCOUNT_TYPE_SAVINGS;
             selectedPayment.szApprovalCode = "123456";
             selectedPayment.lAmount = 10000;
             selectedPayment.lszEndCardNumber = "7654";
-            selectedPayment.CustomerReferenceType = ReferenceType.Room;
+            selectedPayment.CustomerReferenceType = 1;
             selectedPayment.lszCustomerReference = "6789";
-            selectedPayment.AuthorizationExpiryDate = DateTime.Now;
+            selectedPayment.AuthorizationExpiryDate = new XDate();
 
             FunctionType functionType;
 
@@ -1891,7 +1902,7 @@ namespace CloudBanking.UITestApp
                 LastFourDigitCardNumber = "6787",
                 Reference = selectedPayment.CustomerReferenceType,
                 ReferenceNumber = selectedPayment?.lszCustomerReference,
-                ExpireTime = selectedPayment?.AuthorizationExpiryDate,
+                ExpireTime = DateTime.Now,
                 CustomerName = "David Smith",
                 PaymentStatus = Localize.GetString(StringIds.STRING_APPROVED),
                 AuthCode = selectedPayment?.szApprovalCode,
@@ -1958,7 +1969,7 @@ namespace CloudBanking.UITestApp
             item1.FunctionType = "Refund";
             item1.TransactionNumber = "4200000027201709294868542706";
             item1.FunctionType = Localize.GetString(FunctionType.Wechat.ToStringId());
-            //item1.ReferenceTypeStringIds = ReferenceType.Invoice.ToStringId();
+            item1.ReferenceTypeStringIds = "Invoice";
             item1.ReferenceNumber = "123";
             item1.IconId = IconIds.VECTOR_REFUNDED;
             item1.Status = PaymentStatus.Refunded;
@@ -1981,7 +1992,7 @@ namespace CloudBanking.UITestApp
             item2.FunctionType = "Refund";
             item2.TransactionNumber = "4200000027201709294868542706";
             item2.FunctionType = Localize.GetString(FunctionType.Wechat.ToStringId());
-            //item2.ReferenceTypeStringIds = ReferenceType.Invoice.ToStringId();
+            item2.ReferenceTypeStringIds = "Invoice";
             item2.ReferenceNumber = "123";
             item2.IconId = IconIds.VECTOR_REFUNDED;
             item2.Status = PaymentStatus.Refunded;
@@ -2003,7 +2014,7 @@ namespace CloudBanking.UITestApp
             item3.FunctionType = "Refund";
             item3.TransactionNumber = "4200000027201709294868542706";
             item3.FunctionType = Localize.GetString(FunctionType.Wechat.ToStringId());
-            //item3.ReferenceTypeStringIds = ReferenceType.Invoice.ToStringId();
+            item3.ReferenceTypeStringIds = "Invoice";
             item3.ReferenceNumber = "123";
             item3.IconId = IconIds.VECTOR_REFUNDED;
             item3.Status = PaymentStatus.Refunded;
@@ -2321,11 +2332,13 @@ namespace CloudBanking.UITestApp
 #if true
             //Hardcode for UI testing 
             var item1 = new TransactionInfoModel();
-            item1.Amount = 10000;
-            item1.AuthNumber = "87654";
             item1.CardType = "Visa Debit";
             item1.CardInfo = "****7654";
-            //item1.CardNumber = "6787";
+            item1.Amount = 10000;
+            item1.AuthNumber = "87654";
+            item1.DateTimeCreated = DateTimeOffset.Now;
+            item1.TransactionNumber = "4200000027201709294868542706";
+
             var date = new XDateTime();
             date.Year = 2023;
             date.Month = 6;
@@ -2333,8 +2346,19 @@ namespace CloudBanking.UITestApp
             date.Hours = 11;
             date.Minutes = 30;
             item1.CreatedDate = date;
+
             item1.CustomerName = "David";
+            item1.FunctionType = Localize.GetString(FunctionType.Wechat.ToStringId());
+            item1.ReferenceNumber = "123";
+            item1.TransactionReferenceValue = "432";
+            item1.Value = 1;
+            item1.IconId = IconIds.VECTOR_REFUNDED;
             item1.ReferenceTypeStringIds = "Table 10";
+            item1.Status = PaymentStatus.Approved;
+            item1.CardNumber = "6787";
+            item1.TxnType = FunctionType.PreAuth;
+            item1.ProcessorName = "Wpay";
+
             var item2 = new TransactionInfoModel();
             var item3 = new TransactionInfoModel();
             item2 = item1;
@@ -2390,11 +2414,12 @@ namespace CloudBanking.UITestApp
                 }
             }
 
-            //data.szCardNumber = cardNumber.ToString().FormatCardNumber(true);
+            data.szCardNumber = cardNumber.ToString().FormatCardNumber(true);
             data.szCardNumber = cardNumber.ToString().FormatCardNumber();
             data.szCardHolderName = "PAX MASTERCARD TEST CARD";
             data.fRemoveSurchargeFee = false;
             data.wszCurrencyCode = "NZD Currency";
+            data.fShowSurchargeFee = true;
 
             var initData = new ShellInitProcessData();
             initData.lAmount = 13018;
@@ -2454,8 +2479,8 @@ namespace CloudBanking.UITestApp
                     break;
 
                 case TrasactionCase.GiftCard:
-                    data.EntryAmountTitleId = StringIds.STRING_RECHARGE_AMOUNT;
-                    title = StringIds.STRING_GIFT_RECHARGE;
+                    //data.EntryAmountTitleId = StringIds.STRING_RECHARGE_AMOUNT;
+                    //title = StringIds.STRING_GIFT_RECHARGE;
                     data.lszPayButtonText = StringIds.STRING_NEXT;
 
                     break;
@@ -2482,6 +2507,7 @@ namespace CloudBanking.UITestApp
                     data.fShowReference = true;
                     data.fInstoreCashoutFeeEnable = false;
                     data.plszReference = "BA17865";
+                    GlobalData.CurrentNote = "This is a reference note for testing purposes.";
                     data.fShowReferenceNoteButton = false;
 
                     data.ReferenceTypeTitleId = DataHelper.GetRefName(1);
@@ -2535,7 +2561,7 @@ namespace CloudBanking.UITestApp
 
         void ShowPreAuthCompletePreAuthInfoDialog()
         {
-#if false
+#if true
             RecordViewModel selectedPayment = new RecordViewModel();
             selectedPayment.iCardType = CARDTYPE.CARD_AMEX;
             selectedPayment.iAccountTypeCode = AccountType.ACCOUNT_TYPE_SAVINGS;
@@ -2543,28 +2569,46 @@ namespace CloudBanking.UITestApp
             selectedPayment.lAmount = 10000;
             selectedPayment.DateTime = DateTime.Now.ToXDateTime();
             selectedPayment.lszEndCardNumber = "7654";
-            selectedPayment.CustomerReferenceType = ReferenceType.Room;
+            selectedPayment.CustomerReferenceType = 1;
+            selectedPayment.CustomerReferenceType = 1;
             selectedPayment.lszCustomerReference = "123";
             selectedPayment.szSTAN = "2345";
             selectedPayment.szReferenceNumber = "1234";
-            selectedPayment.AuthorizationExpiryDate = DateTime.Now;
+            selectedPayment.AuthorizationExpiryDate = new XDate();
 
             var data = new PreAuthCompletePreAuthDetailsDlgData()
             {
                 Status = UtilEnum.PaymentStatus.Approved,
                 CreatedBy = selectedPayment.DateTime,
                 Amount = selectedPayment.lAmount,
+                Balance = 15000,
                 AuthCode = selectedPayment.szApprovalCode,
-                OriginalCardType = string.Format("{0} {1}", Localize.GetString(selectedPayment.iCardType.GetNameStringId()), Localize.GetString(StringIds.STRING_CREDIT)),
                 OriginalLastFourDigitCardNumber = "****" + selectedPayment.lszEndCardNumber,
-                LastFourDigitCardNumber = $"****{selectedPayment.lszEndCardNumber}",
+                TruncatedCardNumber = "1234",
+                OriginalCardType = string.Format("{0} {1}", Localize.GetString(selectedPayment.iCardType.GetNameStringId()), Localize.GetString(StringIds.STRING_CREDIT)),
                 Reference = selectedPayment.CustomerReferenceType,
                 ReferenceNumber = selectedPayment.lszCustomerReference,
                 STAN = selectedPayment.szSTAN,
-                RRNNumber = selectedPayment.szReferenceNumber,
+                RREF = selectedPayment.szReferenceNumber,
                 TransactionId = selectedPayment.Id.ToString(),
-                ExpireTime = selectedPayment.AuthorizationExpiryDate,
-                CustomerName = "TRUONG VINH LOI",  //GetCustomerName.OriginalPayment,TODO disabled on certification
+                LastFourDigitCardNumber = $"****{selectedPayment.lszEndCardNumber}",
+                RRNNumber = selectedPayment.szReferenceNumber,
+                TransactionReferenceValue = selectedPayment.lszCustomerReference,
+                CustomerName = "David Smith",  //GetCustomerName.OriginalPayment,TODO disabled on certification
+                ExpireTime = DateTime.Now,
+                OriginalTransTypeId = "1",
+                TRV = "123",
+                FunctionType = FunctionType.PreAuthComplete,
+                EntryMode = ENTRYMODE.EM_SWIPED,
+                MotoOrderType = MotoOrderType.MailOrder,
+                OrderTypeName = "Mail",
+                EmployeeName = "LOI TRUONG",
+                SplitPayId = "1",
+                MultiTenderId = "1",
+                GuestNumber = "5",
+                GuestName = "David",
+                ProcessorName = "Wpay",
+
             };
 
             string titleDialog = StringIds.STRING_FINAL_COMPLETION;
@@ -4154,12 +4198,12 @@ namespace CloudBanking.UITestApp
                 OriginalAuthCode = "1234",
                 OriginalCardNumber = "1234 5678 9876",
                 OriginalCardType = "Debit",
-                //OriginalCreatedBy = DateTimeOffset.Now,
+                OriginalCreatedBy = DateTimeOffset.Now,
                 OriginalLastFourDigitCardNumber = "5678",
                 OriginalRRNNumber = "1234",
                 OriginalSTAN = "1234",
                 OriginalTransactionId = "4200000027201709294868542706",
-                // Reference = ReferenceType.Invoice,
+                Reference = 1,
                 ReferenceNumber = "1234",
                 RefundedAmount = 2000,
                 RefundedAuthCode = "3344",
@@ -4171,10 +4215,13 @@ namespace CloudBanking.UITestApp
                 RefundedSTAN = "1122",
                 RefundedTransactionId = "123",
                 RREF = "1234",
-                Status = PaymentStatus.Refunded
+                Status = PaymentStatus.Refunded,
+                PurchaseBalance = 15000,
+                RefundCount = 3000,
+                ProcessorName = "WPAY"
             };
 
-            FunctionType functionType = FunctionType.WechatRefund;
+            FunctionType functionType = FunctionType.Refund;
 
             DialogBuilder.Show(IPayDialog.REFUND_SEARCH_DETAILS_DIALOG, StringIds.STRING_REFUND_PURCHASE, (iResult, args) =>
             {
@@ -4404,7 +4451,7 @@ namespace CloudBanking.UITestApp
 
         void ShowRefundTypes()
         {
-#if false
+#if true
             var generalType = new List<GenericType>()
             {
                 new GenericType()
@@ -4416,7 +4463,8 @@ namespace CloudBanking.UITestApp
                 new GenericType()
                 {
                      Icon = IconIds.VECTOR_REFUND_ONLY,
-                     lszText =  StringIds.STRING_REFUND_ONLY,
+                     //lszText =  StringIds.STRING_REFUND_ONLY,
+                     lszText =  StringIds.STRING_REFUND,
                      Id = GlobalResource.FNC_REFUND_ONLY,
                 },
             };
@@ -4456,86 +4504,153 @@ namespace CloudBanking.UITestApp
 
         void ShowFindPurchaseOptionDialog(DialogCase caseDialog)
         {
-#if false
+#if true
+            FunctionType functionType = FunctionType.Refund;
+            GiftProcessorType giftType = GiftProcessorType.None;
+            TransactionFindModel findModel = new TransactionFindModel();
             string IdDlgTitle = string.Empty;
 
+            TransactionFindModel localModel = findModel;
             FindPurchaseOptionDlgData dlgData = new FindPurchaseOptionDlgData();
-
-            FunctionType functionType;
 
             switch (caseDialog)
             {
                 case DialogCase.CASE1:
                     functionType = FunctionType.Refund;
+                    giftType = GiftProcessorType.None;
+                    findModel = new TransactionFindModel()
+                    {
+                        ReferenceId = 1,
+                        ReferenceNumber = "1234",
+                        Amount = 50000,
+                        IsExactAmount = false,
+                        AuthCode = "1234",
+                        STAN = "1234",
+                        Last4Digit = "1234"
+                    };
                     break;
-
                 case DialogCase.CASE2:
-                    functionType = FunctionType.WechatRefund;
-                    break;
-
-                default:
                     functionType = FunctionType.Refund;
+                    giftType = GiftProcessorType.None;
+                    findModel = new TransactionFindModel()
+                    {
+                        ReferenceId = 1,
+                        ReferenceNumber = "1234",
+                        Amount = 50000,
+                        IsExactAmount = false,
+                        AuthCode = "1234",
+                        STAN = "1234",
+                        Last4Digit = "1234"
+                    };
                     break;
             }
 
+            var isOtherPayRefund = PaymentProcessors.IsOtherPayRefund(functionType);
 
-            var fPayplusRefund = functionType == FunctionType.WechatRefund || functionType == FunctionType.AlipayRefund;
+            var isPreauthFamily = PaymentProcessors.IsPreauthFamily(functionType) || functionType == FunctionType.PreAuthEditDetails;
 
-            TransactionFindModel findModel = new TransactionFindModel()
+            findModel.fShowBottomBtn = giftType != GiftProcessorType.Ezipay
+                ? isOtherPayRefund || functionType == FunctionType.Refund || PaymentProcessors.IsVoidFamily(functionType) || isPreauthFamily || functionType == FunctionType.RefundPreAuthComplete
+                : false;
+
+            if (isOtherPayRefund)
             {
-                //Reference = ReferenceType.Invoice,
-                ReferenceNumber = "1234",
-                TransactionId = "12",
-                Amount = 13000,
-                IsExactAmount = false,
-                Last4Digit = "5678",
-                AuthCode = "1234",
-                STAN = "7890",
-                //fPayplusRefund = fPayplusRefund
-            };
-
-            if (fPayplusRefund)
-            {
-                var referenceTypeModel = new SingleSelectEditModel()
+                if (giftType != GiftProcessorType.Ezipay)
                 {
-                    TitleId = StringIds.STRING_REFERENCE_TYPE,
-                    //Value = findModel.Reference,
-                    //PropertyName = nameof(TransactionFindModel.Reference),
-                };
+                    var referenceTypeModel = new SingleSelectEditModel()
+                    {
+                        TitleId = StringIds.STRING_REFERENCE_TYPE,
+                        Value = findModel.ReferenceId,
+                        PropertyName = nameof(TransactionFindModel.ReferenceId),
+                    };
 
-                var referenceTypes = new List<RadioEditModel>();
+                    var referenceTypes = new List<RadioEditModel>();
 
-                foreach (ReferenceType type in Enum.GetValues(typeof(ReferenceType)))
-                {
                     referenceTypes.Add(new RadioEditModel()
                     {
-                        //GroupName = nameof(TransactionFindModel.Reference),
-                        TitleId = DataHelper.GetRefName(type),
-                        Identifier = type,
+                        GroupName = nameof(TransactionFindModel.ReferenceId),
+                        TitleId = StringIds.STRING_NONE,
+                        Identifier = 0,
                     });
+
+                    //
+                    referenceTypes.Add(new RadioEditModel()
+                    {
+                        GroupName = nameof(TransactionFindModel.ReferenceId),
+                        TitleId = StringIds.STRING_NONE,
+                        Identifier = 1,
+                    });
+
+                    referenceTypes.Add(new RadioEditModel()
+                    {
+                        GroupName = nameof(TransactionFindModel.ReferenceId),
+                        TitleId = StringIds.STRING_NONE,
+                        Identifier = 2,
+                    });
+
+                    referenceTypeModel.SetItems(referenceTypes);
+
+                    dlgData.Items.Add(referenceTypeModel);
                 }
 
-                referenceTypeModel.SetItems(referenceTypes);
-
-                dlgData.Items.Add(referenceTypeModel);
-
-                dlgData.Items.Add(new InputNumberFixedKeyboardEditModel()
+                dlgData.Items.Add(new InputTextEditModel() // changed
                 {
-                    TitleId = StringIds.STRING_REFERENCE_CODE,
+                    TitleId = StringIds.STRING_ENTER_TXN_ID,
                     Value = findModel.ReferenceNumber,
                     IsEnabled = true,
                     PropertyName = nameof(TransactionFindModel.ReferenceNumber),
                     SpanSize = 1
                 });
+            }
+            else if (functionType == FunctionType.Refund || PaymentProcessors.IsVoidFamily(functionType) || isPreauthFamily || functionType == FunctionType.RefundPreAuthComplete)
+            {
+                var referenceTypes = new List<RadioEditModel>();
+                referenceTypes.Add(new RadioEditModel()
+                {
+                    GroupName = nameof(TransactionFindModel.ReferenceId),
+                    TitleId = StringIds.STRING_NONE,
+                    Identifier = 0,
+                    Value = findModel.ReferenceId == 0
+                });
 
-                //dlgData.Items.Add(new InputNumberFixedKeyboardEditModel()
-                //{
-                //    TitleId = StringIds.STRING_TRANSACTIONID,
-                //    Value = findModel.TransactionId,
-                //    IsEnabled = true,
-                //    PropertyName = nameof(TransactionFindModel.TransactionId),
-                //    SpanSize = 1
-                //});
+                if (GlobalData.GlobalSystemRec?.ReferenceTypeDict?.Any() ?? false)
+                {
+                    foreach (var kv in GlobalData.GlobalSystemRec.ReferenceTypeDict)
+                    {
+                        referenceTypes.Add(new RadioEditModel()
+                        {
+                            GroupName = nameof(TransactionFindModel.ReferenceId),
+                            TitleId = kv.Value.Name,
+                            Identifier = kv.Value.Id,
+                            Value = kv.Value.Id == findModel.ReferenceId
+                        });
+                    }
+                }
+
+                var refTypeCodeModel = new LeftSingleSelectRightInputNumberModel()
+                {
+                    TitleId = StringIds.STRING_REFERENCE_TYPE,
+                    Value = findModel.ReferenceId,
+                    PropertyName = nameof(TransactionFindModel.ReferenceId),
+                    LeftItems = referenceTypes,
+                    RightTitleId = StringIds.STRING_REFERENCE_CODE,
+                    RightValue = findModel.ReferenceNumber,
+                    RightPropertyName = nameof(TransactionFindModel.ReferenceNumber),
+                    IsEnabled = true
+                };
+
+                dlgData.Items.Add(refTypeCodeModel);
+
+                var authCodeModel = new InputNumberAndTextFixedKeyboardEditModel()
+                {
+                    TitleId = StringIds.STRING_AUTHCODE,
+                    Value = findModel.AuthCode,
+                    IsEnabled = true,
+                    PropertyName = nameof(TransactionFindModel.AuthCode),
+                    SpanSize = 1
+                };
+
+                dlgData.Items.Add(authCodeModel);
             }
             else
             {
@@ -4589,40 +4704,100 @@ namespace CloudBanking.UITestApp
 
                 dlgData.Items.Add(stanModel);
 
-                //var refModel = new InputTextEditModel()
-                //{
-                //    TitleId = StringIds.STRING_CUSTOMERREF,
-                //    Value = findModel.ReferenceNumber,
-                //    IsEnabled = true,
-                //    PropertyName = nameof(TransactionFindModel.ReferenceNumber)
-                //};
+                var refModel = new InputTextEditModel()
+                {
+                    TitleId = StringIds.STRING_CUSTOMERREF,
+                    Value = findModel.ReferenceNumber,
+                    IsEnabled = true,
+                    PropertyName = nameof(TransactionFindModel.ReferenceNumber)
+                };
 
-                //dlgData.Items.Add(refModel);
+                dlgData.Items.Add(refModel);
             }
 
             switch (functionType)
             {
+                case FunctionType.RefundPreAuthComplete:
+
+                    IdDlgTitle = StringIds.STRING_REFUND_PREAUTH_COMPLETE;
+
+                    dlgData.TopTitleId = StringIds.STRING_FIND_PREAUTH_OPTIONS;
+
+                    dlgData.RightBtnTitleId = StringIds.STRING_VIEW_LIST;
+
+                    dlgData.fQrCode = dlgData.fAdvancedSearch = dlgData.fViewList = dlgData.fCardSearch = true;
+
+                    break;
+
                 case FunctionType.Refund:
 
                     IdDlgTitle = StringIds.STRING_REFUND_PURCHASE;
 
                     dlgData.TopTitleId = StringIds.STRING_FIND_PURCHASE_OPTIONS;
 
-                    dlgData.RightBtnTitleId = StringIds.STRING_FIND_PURCHASE;
+                    dlgData.RightBtnTitleId = StringIds.STRING_VIEW_LIST;
+
+                    dlgData.fQrCode = dlgData.fAdvancedSearch = dlgData.fViewList = dlgData.fCardSearch = true;
 
                     break;
 
-                case FunctionType.PreAuthComplete:
-                case FunctionType.PreAuthIncrement:
-                case FunctionType.PreAuthPartial:
-                case FunctionType.PreAuthCancel:
-                case FunctionType.PreAuthDelayedCompletion:
+                case FunctionType.VoidPurchase:
+                case FunctionType.VoidPreAuthComplete:
+                case FunctionType.VoidPreAuth:
+                case FunctionType.VoidRefundCredit:
+                case FunctionType.Void:
+
+                    IdDlgTitle = StringIds.STRING_VOID;
+
+                    dlgData.TopTitleId = StringIds.STRING_FIND_PURCHASE_OPTIONS;
+
+                    dlgData.RightBtnTitleId = StringIds.STRING_VIEW_LIST;
+
+                    dlgData.fQrCode = dlgData.fAdvancedSearch = dlgData.fViewList = dlgData.fCardSearch = true;
+
+                    break;
+
+                case FunctionType.PreAuthEditDetails:
+
+                    IdDlgTitle = StringIds.STRING_EDIT_PRE_AUTH_DETAILS;
+
+                    dlgData.TopTitleId = StringIds.STRING_FIND_PREAUTH_OPTIONS;
+
+                    dlgData.RightBtnTitleId = StringIds.STRING_VIEW_LIST;
+
+                    dlgData.fQrCode = dlgData.fAdvancedSearch = dlgData.fViewList = dlgData.fCardSearch = true;
+
+                    break;
+
+                case FunctionType.GiftRefund:
+
+                    IdDlgTitle = StringIds.STRING_REFUNDREFERENCE_TITLE;
+
+                    dlgData.TopTitleId = StringIds.STRING_REFERENCE_CODE;
+
+                    dlgData.RightBtnTitleId = StringIds.STRING_OK;
+
+                    if (giftType == GiftProcessorType.Ezipay)
+                    {
+                        dlgData.ProcessorLogo = IconIds.VECTOR_OTHERPAY_EZIPAY;
+                    }
+
+                    break;
+
+                case FunctionType.GiftCompletion:
 
                     IdDlgTitle = functionType.ToStringId();
 
                     dlgData.TopTitleId = StringIds.STRING_FIND_PREAUTH_OPTIONS;
 
                     dlgData.RightBtnTitleId = StringIds.STRING_FIND_PRE_AUTH;
+
+                    if (giftType == GiftProcessorType.Ezipay)
+                    {
+                        dlgData.ProcessorLogo = IconIds.VECTOR_OTHERPAY_EZIPAY;
+                        dlgData.TopTitleId = StringIds.STRING_TXN_ID;
+                        dlgData.RightBtnTitleId = StringIds.STRING_SEARCH;
+                    }
 
                     break;
 
@@ -4678,6 +4853,8 @@ namespace CloudBanking.UITestApp
 
                     dlgData.fQrCode = dlgData.fAdvancedSearch = dlgData.fViewList = true;
 
+                    dlgData.IsShowTopTitle = false;
+
                     break;
 
                 case FunctionType.WechatRefund:
@@ -4689,6 +4866,63 @@ namespace CloudBanking.UITestApp
                     dlgData.RightBtnTitleId = StringIds.STRING_FIND_PURCHASE;
 
                     dlgData.fQrCode = dlgData.fAdvancedSearch = dlgData.fViewList = true;
+
+                    dlgData.IsShowTopTitle = false;
+
+                    break;
+
+                case FunctionType.CentrapayRefund:
+
+                    IdDlgTitle = StringIds.STRING_CENTRAPAY_REFUND_PURCHASE;
+
+                    dlgData.TopTitleId = StringIds.STRING_SEARCH_OPTIONS;
+
+                    dlgData.RightBtnTitleId = StringIds.STRING_FIND_PURCHASE;
+
+                    dlgData.fQrCode = dlgData.fAdvancedSearch = dlgData.fViewList = true;
+
+                    dlgData.IsShowTopTitle = false;
+
+                    break;
+
+                case FunctionType.DirectPayRefund:
+
+                    IdDlgTitle = StringIds.STRING_DIRECT_PAY_REFUND;
+
+                    dlgData.TopTitleId = StringIds.STRING_SEARCH_OPTIONS;
+
+                    dlgData.RightBtnTitleId = StringIds.STRING_FIND_PURCHASE;
+
+                    dlgData.fQrCode = dlgData.fAdvancedSearch = dlgData.fViewList = true;
+
+                    dlgData.IsShowTopTitle = false;
+
+                    break;
+
+                case FunctionType.PreAuthDelayedCompletion:
+                case FunctionType.PreAuthIncrement:
+                case FunctionType.PreAuthPartial:
+                case FunctionType.PreAuthCancel:
+                case FunctionType.PreAuthComplete:
+                case FunctionType.PreAuthCardVerification:
+                case FunctionType.PreAuthCompleteInquiry:
+                case FunctionType.PreAuthInquiry:
+                case FunctionType.PreAuthExtend:
+                case FunctionType.PreAuthReversal:
+                case FunctionType.EzipayCompletion:
+
+                    IdDlgTitle = StringIds.STRING_FIND_PRE_AUTH;
+
+                    dlgData.TopTitleId = StringIds.STRING_FIND_PURCHASE_OPTIONS;
+
+                    dlgData.RightBtnTitleId = StringIds.STRING_FIND_PRE_AUTH;
+
+                    dlgData.fQrCode = dlgData.fAdvancedSearch = dlgData.fViewList = dlgData.fCardSearch = true;
+
+                    if (functionType == FunctionType.PreAuthComplete)
+                    {
+                        dlgData.fManualFinalCompletion = true;
+                    }
 
                     break;
 
@@ -5122,7 +5356,7 @@ namespace CloudBanking.UITestApp
 
         void ShowSelectPaymentMethod()
         {
-#if false
+#if true
             var selectFuncDialogDta = new SelFncDlgData()
             {
                 iPage = 0,
@@ -5170,7 +5404,10 @@ namespace CloudBanking.UITestApp
                 //iCommand = GlobalResource.OTHER_BUTTON,
             });
 
-            DialogBuilder.Show(IPayDialog.REPORT_SELECT_PAYMENT_METHOD_DIALOG, StringIds.STRING_CURRENT_SALES, (iResult, args) =>
+            //string tilteId = StringIds.STRING_CURRENT_SALES;
+            string tilteId = StringIds.STRING_PAYMENT_METHOD;
+
+            DialogBuilder.Show(IPayDialog.REPORT_SELECT_PAYMENT_METHOD_DIALOG, tilteId, (iResult, args) =>
             {
                 //MenuDialog
             }, true, false, selectFuncDialogDta);
@@ -5237,6 +5474,11 @@ namespace CloudBanking.UITestApp
 
             DlgData.szMarginPercentage = "3.3162";
 
+            DlgData.ReferenceTypeTitleId = StringIds.STRING_INVOICE;
+            DlgData.Reference = "1234";
+            DlgData.HasNote = true;
+
+
             currency = CurrencyRepository.Instance.GetByCurrencyCode(554);
 
             if (currency != null)
@@ -5293,15 +5535,15 @@ namespace CloudBanking.UITestApp
 
         void DCCConfirmation()
         {
-#if false
+#if true
             var currency = CurrencyRepository.Instance.GetByCurrencyCode(840);
-            DCCConfimationData data = new DCCConfimationData();
+            DCCConfirmationData data = new DCCConfirmationData();
 
-            //data.szConversionRate = "1.08234";
-            //data.szMarginPercentage = "3.3162";
-            data.FlagImage = currency.iCurrencyCodeFlag;
+            data.szConversionRate = "1.08234";
+            data.szMarginPercentage = "3.3162";
+            //data.FlagImage = currency.iCurrencyCodeFlag;
             data.iCurrencyCode = 840;
-            data.Currency = currency.wszCurrencyCode;
+            data.Currency = "USD";
             data.lAmount = 6420;
             data.Content = "I declare i have been given a choice in payment currency and i agree to pay the above amount. ";
 
@@ -6066,7 +6308,7 @@ namespace CloudBanking.UITestApp
 
         void ShowSelectFunctionDialog()
         {
-#if false
+#if true
             var selectFuncDialogDta = new SelFncDlgData()
             {
                 iPage = 1,
@@ -6239,13 +6481,13 @@ namespace CloudBanking.UITestApp
                 iCommand = GlobalResource.FNC_SALE_BUTTON,
             });
 
-            selectFuncDialogDta.FunctionButtons.Add(new SelectButton()
-            {
-                iCommandLang = StringIds.STRING_OTHER_PRE_AUTHS,
-                Title = StringIds.STRING_OTHER_PRE_AUTHS,
-                idImage = IconIds.VECTOR_OTHER,
-                IdProcessor = 0,
-            });
+            //selectFuncDialogDta.FunctionButtons.Add(new SelectButton()
+            //{
+            //    iCommandLang = StringIds.STRING_OTHER_PRE_AUTHS,
+            //    Title = StringIds.STRING_OTHER_PRE_AUTHS,
+            //    idImage = IconIds.VECTOR_OTHER,
+            //    IdProcessor = 0,
+            //});
 
             selectFuncDialogDta.FunctionButtons.Add(new SelectButton()
             {
@@ -6257,7 +6499,7 @@ namespace CloudBanking.UITestApp
 
             DialogBuilder.Show(IPayDialog.SELECT_FUNCTION_DIALOG, StringIds.STRING_TRANSACTION, (iResult, args) =>
             {
-
+                //SelectFunctionDialog
             }, true, false, selectFuncDialogDta);
 #endif
         }
@@ -7351,7 +7593,7 @@ namespace CloudBanking.UITestApp
                 }
             };
 
-            DialogBuilder.Show(IShellDialog.STANDARD_SETUP_DIALOG, StringIds.STRING_ACCESS_PASSCODE, (result, args) =>
+            DialogBuilder.Show(IShellDialog.STANDARD_SETUP_DIALOG, StringIds.STRING_PASSCODE, (result, args) =>
             {
                 //StandardSetupDialog
             }, true, false, merchantAccessDlgData);
@@ -9056,7 +9298,7 @@ namespace CloudBanking.UITestApp
 
         void ShowEnterUserPasscodeDialog()
         {
-#if false
+#if true
             DialogBuilder.Show(IPayDialog.ENTER_ACCESS_CODE_TO_PROCESS_DIALOG, StringIds.STRING_ACCESSCODE, (iResult, args) =>
             {
                 //if (iResult == GlobalResource.DONE_BUTTON)

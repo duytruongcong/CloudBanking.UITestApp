@@ -192,9 +192,7 @@
   <AndroidAsset Include="..\payment_app\BaseDLL\Native\armeabi-v7a\libWPAY.so">
       <Link>Assets\Processors\arm\libWPAY.so</Link>
     </AndroidAsset>
-  <AndroidAsset Include="..\payment_app\BaseDLL\Native\armeabi-v7a\libWPAYGift.so">
-      <Link>Assets\Processors\arm\libWPAYGift.so</Link>
-    </AndroidAsset>
+  
     <AndroidAsset Include="..\payment_app\BaseDLL\Native\armeabi-v7a\libCyberSource.so">
       <Link>Assets\Processors\arm\libCyberSource.so</Link>
     </AndroidAsset>
@@ -275,7 +273,7 @@
     </AndroidResource>
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="10.0.13" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="10.0.14" />
     <PackageReference Include="Xamarin.AndroidX.AppCompat" Version="1.8.0" />
     <PackageReference Include="Xamarin.AndroidX.RecyclerView">
       <Version>1.4.0.6</Version>

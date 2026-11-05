@@ -1498,7 +1498,17 @@ namespace CloudBanking.UITestApp
 
         private void ShowEntryCVVDialog()
         {
-            var entrySecurityData = new EntryCVVDlgData();
+            var entrySecurityData = new EntryCVVDlgData()
+            {
+                fCardHolderStatesCVVnotOnCard = true,
+                fCVVUnreadable = true,
+                fFullSecurity = true,
+                fHideNotPresent = true,
+                fMotoCVVEntryBypassAllowed = true,
+                iCardType = (ushort)CARDTYPE.CARD_AMEX,
+                szCVV = "123"
+            };
+
 
             var entryCVVDialog = new ShellUI.EntryCVVDialog(StringIds.STRING_CSC_CODE, null, entrySecurityData);
             entryCVVDialog.DialogStyle = DialogStyle.FULLSCREEN;
@@ -1574,26 +1584,41 @@ namespace CloudBanking.UITestApp
         private void ShowSelectMoto()
         {
 #if true
-            //hardcode dialog here
-            var generalType = new List<GenericType>()
-            {
-                new GenericType()
-                {
-                        Icon = IconIds.VECTOR_CURRENT_SETTLEMENT_DATE,
-                        lszText =  StringIds.STRING_CURRENT_SETTLEMENT_DATE,
-                        //Id = GlobalResource.CURRENT_BUTTON,
-                },
-                new GenericType()
-                {
-                        Icon = IconIds.VECTOR_OTHER_DATE,
-                        lszText =  StringIds.STRING_OTHER_DATE,
-                        //Id = GlobalResource.OTHER_BUTTON,
-                },
-            };
+            var generalType = new List<GenericType>();
 
-            var dialog3 = new BaseControl.DynamicOptionDialog(StringIds.STRING_MOTO_TRANSACTIONS, null, generalType, StringIds.STRING_MOTO);
-            dialog3.DialogStyle = DialogStyle.FULLSCREEN;
-            dialog3.Show(this);
+            generalType.Add(new GenericType()
+            {
+                Icon = IconIds.VECTOR_MOTO_PURCHASE,
+                lszText = StringIds.STRING_MOTO_OPTION_PURCHASE,
+                Id = GlobalResource.FNC_SALE_BUTTON,
+            });
+
+            generalType.Add(new GenericType()
+            {
+                Icon = IconIds.VECTOR_MOTO_PURCHASE,
+                lszText = StringIds.STRING_MOTO_PURCHASE_REFUND,
+                Id = GlobalResource.FNC_PURCHASE_REFUND_BUTTON,
+            });
+
+            generalType.Add(new GenericType()
+            {
+                Icon = IconIds.VECTOR_MOTO_REFUND,
+                lszText = StringIds.STRING_MOTO_OPTION_REFUND_CREDIT,
+                Id = GlobalResource.FNC_REFUND_BUTTON,
+            });
+
+            generalType.Add(new GenericType()
+            {
+                Icon = IconIds.VECTOR_MOTO_PREAUTH,
+                lszText = StringIds.STRING_MOTO_OPTION_PRE_AUTH,
+                Id = GlobalResource.FNC_PREAUTH_BUTTON,
+            });
+
+            DialogBuilder.Show(IPayDialog.MOTO_OPTIONS_DIALOG, StringIds.STRING_MOTO_TRANSACTIONS, (iResult, args) =>
+            {
+                
+            }, true, false, generalType);
+
 #endif
         }
 
@@ -1617,7 +1642,7 @@ namespace CloudBanking.UITestApp
                 },
             };
 
-            var dialog3 = new DynamicOptionDialog(StringIds.STRING_SETTLEMENT_INQUIRY, null, generalType, StringIds.STRING_SELECT_DATE, GlobalResource.CANCEL_SUB_FLOW, StringIds.STRING_CANCEL);
+            var dialog3 = new DynamicOptionDialog(StringIds.STRING_SETTLEMENT_INQUIRY, null, generalType, GlobalResource.CANCEL_SUB_FLOW, StringIds.STRING_CANCEL);
             dialog3.DialogStyle = DialogStyle.FULLSCREEN;
             dialog3.Show(this);
 #endif
@@ -1627,25 +1652,26 @@ namespace CloudBanking.UITestApp
         private void ShowSettlementOptions()
         {
 #if true
-            var generalType = new List<GenericType>()
+            var generalType = new List<GenericType>
             {
                 new GenericType()
                 {
-                        Icon = IconIds.VECTOR_SETTLEMENT_INQUIRY,
-                        lszText =  StringIds.STRING_SETTLEMENT_INQUIRY,
-                        Id = GlobalResource.SETTLEMENT_ENQUIRY_BUTTON,
+                    Icon = IconIds.VECTOR_SETTLEMENT_INQUIRY,
+                    lszText = StringIds.STRING_SETTLEMENT_INQUIRY,
+                    Id = GlobalResource.SETTLEMENT_ENQUIRY_BUTTON,
                 },
                 new GenericType()
                 {
-                        Icon = IconIds.VECTOR_SETTLEMENT_CUTOVER,
-                        lszText =  StringIds.STRING_SETTLEMENT_CUTOVER,
-                        Id = GlobalResource.SETTLEMENT_CUTOVER_BUTTON,
-                },
+                    Icon = IconIds.VECTOR_SETTLEMENT_CUTOVER,
+                    lszText = StringIds.STRING_SETTLEMENT_CUTOVER,
+                    Id = GlobalResource.SETTLEMENT_CUTOVER_BUTTON,
+                }
             };
 
-            var dialog3 = new DynamicOptionDialog(StringIds.STRING_SETTLEMENT_INQUIRY, null, generalType, StringIds.STRING_SETTLEMENT_OPTIONS);
-            dialog3.DialogStyle = DialogStyle.FULLSCREEN;
-            dialog3.Show(this);
+            DialogBuilder.Show(IPayDialog.SETTLEMMENT_OPTION_DIALOG, StringIds.STRING_GATEWAY_FUNCTION_SETTLEMENT, (iResult, args) =>
+            {
+
+            }, true, false, generalType);
 #endif
         }
 
@@ -1668,9 +1694,10 @@ namespace CloudBanking.UITestApp
                 },
             };
 
-            var dialog3 = new DynamicOptionDialog(StringIds.STRING_REPRINT_TITLE, null, generalType, StringIds.STRING_CUSTOMER_REPRINT_OPTION);
-            dialog3.DialogStyle = DialogStyle.FULLSCREEN;
-            dialog3.Show(this);
+            DialogBuilder.Show(IPayDialog.REPRINT_OPTION_DIAL0G, StringIds.STRING_REPRINT_TITLE, (iResult, args) =>
+            {
+              
+            }, true, false, generalType);
 #endif
         }
 
@@ -8272,10 +8299,10 @@ namespace CloudBanking.UITestApp
 
         private void ShowPrintPreviewDialog()
         {
-#if false
+#if true
             var printPreviewDlgData = new PrintPreviewDlgData();
 
-            printPreviewDlgData.Content = "GetHtmlReviewReceipt(pPrintJobRec, fCustomer)";
+            //printPreviewDlgData. = "GetHtmlReviewReceipt(pPrintJobRec, fCustomer)";
             printPreviewDlgData.fAutoRun = false;
             printPreviewDlgData.fRunPrintingAnimation = false;
             printPreviewDlgData.fWaitFinishAnimation = true;

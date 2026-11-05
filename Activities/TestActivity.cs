@@ -2626,55 +2626,55 @@ namespace CloudBanking.UITestApp
 
             #region MOTO FLOW
 
-            _lData.Add(new ScreenViewModel()
-            {
-                Title = $"SelectMoto",
-                RightIconResName = "select_moto",
-                ItemAction = new Action(() =>
-                {
-                    ShowSelectMoto();
-                })
-            });
+            //_lData.Add(new ScreenViewModel()
+            //{
+            //    Title = $"SelectMoto",
+            //    RightIconResName = "select_moto",
+            //    ItemAction = new Action(() =>
+            //    {
+            //        ShowSelectMoto();
+            //    })
+            //});
 
-            _lData.Add(new ScreenViewModel()
-            {
-                Title = $"SelectDate",
-                RightIconResName = "select_date",
-                ItemAction = new Action(() =>
-                {
-                    ShowSelectDate();
-                })
-            });
+            //_lData.Add(new ScreenViewModel()
+            //{
+            //    Title = $"SelectDate",
+            //    RightIconResName = "select_date",
+            //    ItemAction = new Action(() =>
+            //    {
+            //        ShowSelectDate();
+            //    })
+            //});
 
-            _lData.Add(new ScreenViewModel()
-            {
-                Title = $"EntryExpiryDateDialog",
-                RightIconResName = "EntryExpiryDateDialog",
-                ItemAction = new Action(() =>
-                {
-                    ShowEntryExpiryDateDialog();
-                })
-            });
+            //_lData.Add(new ScreenViewModel()
+            //{
+            //    Title = $"EntryExpiryDateDialog",
+            //    RightIconResName = "EntryExpiryDateDialog",
+            //    ItemAction = new Action(() =>
+            //    {
+            //        ShowEntryExpiryDateDialog();
+            //    })
+            //});
 
-            _lData.Add(new ScreenViewModel()
-            {
-                Title = $"EntryCVVDialog",
-                RightIconResName = "EntryCVVDialog",
-                ItemAction = new Action(() =>
-                {
-                    ShowEntryCVVDialog();
-                })
-            });
+            //_lData.Add(new ScreenViewModel()
+            //{
+            //    Title = $"EntryCVVDialog",
+            //    RightIconResName = "EntryCVVDialog",
+            //    ItemAction = new Action(() =>
+            //    {
+            //        ShowEntryCVVDialog();
+            //    })
+            //});
 
-            _lData.Add(new ScreenViewModel()
-            {
-                Title = $"StandardSetupDialog",
-                RightIconResName = "StandardSetupDialog",
-                ItemAction = new Action(() =>
-                {
-                    ShowStandardSetupDialog();
-                })
-            });
+            //_lData.Add(new ScreenViewModel()
+            //{
+            //    Title = $"StandardSetupDialog",
+            //    RightIconResName = "StandardSetupDialog",
+            //    ItemAction = new Action(() =>
+            //    {
+            //        ShowStandardSetupDialog();
+            //    })
+            //});
             #endregion
 #endif
 
@@ -2688,55 +2688,55 @@ namespace CloudBanking.UITestApp
 
             #region Settlement & Reprint
 
-            _lData.Add(new ScreenViewModel()
-            {
-                Title = $"PrintPreviewDialog",
-                RightIconResName = "",
-                ItemAction = new Action(() =>
-                {
-                    ShowPrintPreviewDialog();
-                })
-            });
+            //_lData.Add(new ScreenViewModel()
+            //{
+            //    Title = $"PrintPreviewDialog",
+            //    RightIconResName = "",
+            //    ItemAction = new Action(() =>
+            //    {
+            //        ShowPrintPreviewDialog();
+            //    })
+            //});
 
-            _lData.Add(new ScreenViewModel()
-            {
-                Title = $"SettlementApprovalDialog",
-                RightIconResName = "SettlementApprovalDialog",
-                ItemAction = new Action(() =>
-                {
-                    SettlementApproval();
-                })
-            });
+            //_lData.Add(new ScreenViewModel()
+            //{
+            //    Title = $"SettlementApprovalDialog",
+            //    RightIconResName = "SettlementApprovalDialog",
+            //    ItemAction = new Action(() =>
+            //    {
+            //        SettlementApproval();
+            //    })
+            //});
 
-            _lData.Add(new ScreenViewModel()
-            {
-                Title = $"SettlementApprovalDialog CASE1",
-                RightIconResName = "SettlementApprovalDialog_CASE1",
-                ItemAction = new Action(() =>
-                {
-                    ShowSettlementApprovalDialog(DialogCase.CASE1);
-                })
-            });
+            //_lData.Add(new ScreenViewModel()
+            //{
+            //    Title = $"SettlementApprovalDialog CASE1",
+            //    RightIconResName = "SettlementApprovalDialog_CASE1",
+            //    ItemAction = new Action(() =>
+            //    {
+            //        ShowSettlementApprovalDialog(DialogCase.CASE1);
+            //    })
+            //});
 
-            _lData.Add(new ScreenViewModel()
-            {
-                Title = $"SettlementApprovalDialog CASE2",
-                RightIconResName = "SettlementApprovalDialog_CASE2",
-                ItemAction = new Action(() =>
-                {
-                    ShowSettlementApprovalDialog(DialogCase.CASE2);
-                })
-            });
+            //_lData.Add(new ScreenViewModel()
+            //{
+            //    Title = $"SettlementApprovalDialog CASE2",
+            //    RightIconResName = "SettlementApprovalDialog_CASE2",
+            //    ItemAction = new Action(() =>
+            //    {
+            //        ShowSettlementApprovalDialog(DialogCase.CASE2);
+            //    })
+            //});
 
-            _lData.Add(new ScreenViewModel()
-            {
-                Title = $"Settlement Options",
-                RightIconResName = "settlement_select_options",
-                ItemAction = new Action(() =>
-                {
-                    ShowSettlementOptions();
-                })
-            });
+            //_lData.Add(new ScreenViewModel()
+            //{
+            //    Title = $"Settlement Options",
+            //    RightIconResName = "settlement_select_options",
+            //    ItemAction = new Action(() =>
+            //    {
+            //        ShowSettlementOptions();
+            //    })
+            //});
 
             _lData.Add(new ScreenViewModel()
             {
@@ -4121,9 +4121,9 @@ namespace CloudBanking.UITestApp
 
             //InitPreauthFlowData(); // done for a8900
 
-            InitMotoFlowData();
+            //InitMotoFlowData();// done for a8900
 
-            //InitSettleReprintFlowData();//  // 
+            //InitSettleReprintFlowData();//  done for a8900
 
             //InitDonationFlowData();//  // 
 

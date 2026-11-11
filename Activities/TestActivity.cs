@@ -877,15 +877,15 @@ namespace CloudBanking.UITestApp
             //    })
             //});
 
-            _lData.Add(new ScreenViewModel()
-            {
-                Title = $"SurchargeConfirmDialog",
-                RightIconResName = "",
-                ItemAction = new Action(() =>
-                {
-                    ShowSurchargeConfirmDialog();
-                })
-            });
+            //_lData.Add(new ScreenViewModel()
+            //{
+            //    Title = $"SurchargeConfirmDialog",
+            //    RightIconResName = "",
+            //    ItemAction = new Action(() =>
+            //    {
+            //        ShowSurchargeConfirmDialog();
+            //    })
+            //});
 #if false
                         _lData.Add(new ScreenViewModel()
                         {
@@ -898,105 +898,105 @@ namespace CloudBanking.UITestApp
                         });
 #endif
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"ReceiptOptionsDialog Case02",
-            //    RightIconResName = "",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowReceiptOptionDialog(DialogCase.CASE2);
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"ReceiptOptionsDialog Case02",
+                RightIconResName = "",
+                ItemAction = new Action(() =>
+                {
+                    ShowReceiptOptionDialog(DialogCase.CASE2);
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"ReceiptOptionsDialog Case01",
-            //    RightIconResName = "",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowReceiptOptionDialog(DialogCase.CASE1);
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"ReceiptOptionsDialog Case01",
+                RightIconResName = "",
+                ItemAction = new Action(() =>
+                {
+                    ShowReceiptOptionDialog(DialogCase.CASE1);
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"QrCodeReceiptClaimDialog",
-            //    RightIconResName = "QrCodeReceiptClaimDialog",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowQrCodeReceiptClaimDialog();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"QrCodeReceiptClaimDialog",
+                RightIconResName = "QrCodeReceiptClaimDialog",
+                ItemAction = new Action(() =>
+                {
+                    ShowQrCodeReceiptClaimDialog();
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"EnterCellNumberDialog",
-            //    RightIconResName = "",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowEnterCellNumberDialog();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"EnterCellNumberDialog",
+                RightIconResName = "",
+                ItemAction = new Action(() =>
+                {
+                    ShowEnterCellNumberDialog();
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"ConfirmServiceDialog",
-            //    RightIconResName = "confirm_service_dialog",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowConfirmServiceDialog();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"ConfirmServiceDialog",
+                RightIconResName = "confirm_service_dialog",
+                ItemAction = new Action(() =>
+                {
+                    ShowConfirmServiceDialog();
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"ConfirmSurveyDialog",
-            //    RightIconResName = "confirm_survey_dialog",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowConfirmSurveyDialog();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"ConfirmSurveyDialog",
+                RightIconResName = "confirm_survey_dialog",
+                ItemAction = new Action(() =>
+                {
+                    ShowConfirmSurveyDialog();
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"EmailReceiptSendResultDialog Email Success",
-            //    RightIconResName = "EmailReceiptSendResultDialogSuccess",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowEmailReceiptSendResultDialog(DialogCase.CASE1);
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"EmailReceiptSendResultDialog Email Success",
+                RightIconResName = "EmailReceiptSendResultDialogSuccess",
+                ItemAction = new Action(() =>
+                {
+                    ShowEmailReceiptSendResultDialog(DialogCase.CASE1);
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"EmailReceiptSendResultDialog Email Fail",
-            //    RightIconResName = "EmailReceiptSendResultDialogFail",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowEmailReceiptSendResultDialog(DialogCase.CASE2);
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"EmailReceiptSendResultDialog Email Fail",
+                RightIconResName = "EmailReceiptSendResultDialogFail",
+                ItemAction = new Action(() =>
+                {
+                    ShowEmailReceiptSendResultDialog(DialogCase.CASE2);
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"EmailReceiptSendResultDialog Text Success",
-            //    RightIconResName = "EmailReceiptSendResultDialogSuccess",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowEmailReceiptSendResultDialog(DialogCase.CASE3);
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"EmailReceiptSendResultDialog Text Success",
+                RightIconResName = "EmailReceiptSendResultDialogSuccess",
+                ItemAction = new Action(() =>
+                {
+                    ShowEmailReceiptSendResultDialog(DialogCase.CASE3);
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"EmailReceiptSendResultDialog Text Fail",
-            //    RightIconResName = "EmailReceiptSendResultDialogFail",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowEmailReceiptSendResultDialog(DialogCase.CASE4);
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"EmailReceiptSendResultDialog Text Fail",
+                RightIconResName = "EmailReceiptSendResultDialogFail",
+                ItemAction = new Action(() =>
+                {
+                    ShowEmailReceiptSendResultDialog(DialogCase.CASE4);
+                })
+            });
 
 
             //duy work later 
@@ -1010,15 +1010,15 @@ namespace CloudBanking.UITestApp
                 })
             });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"ReceiptEmailAddressDialog",
-            //    RightIconResName = "",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowReceiptEmailAddressDialog();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"ReceiptEmailAddressDialog",
+                RightIconResName = "",
+                ItemAction = new Action(() =>
+                {
+                    ShowReceiptEmailAddressDialog();
+                })
+            });
         }
 
         private void InitMutiTenderFlowData()
@@ -1143,162 +1143,162 @@ namespace CloudBanking.UITestApp
       
         void InitRequestCardData()
         {
-#if true
+#if false
             #region RequestCardDialog
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"RequestCardDialog CASE1",
-            //    RightIconResName = "RequestCardDialog_CASE1",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowRequestCardDialog(DialogCase.CASE1);
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"RequestCardDialog CASE1",
+                RightIconResName = "RequestCardDialog_CASE1",
+                ItemAction = new Action(() =>
+                {
+                    ShowRequestCardDialog(DialogCase.CASE1);
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"RequestCardDialog CASE2",
-            //    RightIconResName = "RequestCardDialog_CASE2",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowRequestCardDialog(DialogCase.CASE2);
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"RequestCardDialog CASE2",
+                RightIconResName = "RequestCardDialog_CASE2",
+                ItemAction = new Action(() =>
+                {
+                    ShowRequestCardDialog(DialogCase.CASE2);
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"RequestCardDialog CASE3",
-            //    RightIconResName = "RequestCardDialog_CASE3",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowRequestCardDialog(DialogCase.CASE3);
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"RequestCardDialog CASE3",
+                RightIconResName = "RequestCardDialog_CASE3",
+                ItemAction = new Action(() =>
+                {
+                    ShowRequestCardDialog(DialogCase.CASE3);
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"RequestCardDialog CASE4",
-            //    RightIconResName = "RequestCardDialog_CASE4",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowRequestCardDialog(DialogCase.CASE4);
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"RequestCardDialog CASE4",
+                RightIconResName = "RequestCardDialog_CASE4",
+                ItemAction = new Action(() =>
+                {
+                    ShowRequestCardDialog(DialogCase.CASE4);
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"RequestCardDialog CASE5",
-            //    RightIconResName = "RequestCardDialog_CASE5",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowRequestCardDialog(DialogCase.CASE5);
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"RequestCardDialog CASE5",
+                RightIconResName = "RequestCardDialog_CASE5",
+                ItemAction = new Action(() =>
+                {
+                    ShowRequestCardDialog(DialogCase.CASE5);
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"RequestCardDialog CASE6",
-            //    RightIconResName = "RequestCardDialog_CASE6",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowRequestCardDialog(DialogCase.CASE6);
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"RequestCardDialog CASE6",
+                RightIconResName = "RequestCardDialog_CASE6",
+                ItemAction = new Action(() =>
+                {
+                    ShowRequestCardDialog(DialogCase.CASE6);
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"RequestCardDialog CASE7",
-            //    RightIconResName = "RequestCardDialog_CASE7",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowRequestCardDialog(DialogCase.CASE7);
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"RequestCardDialog CASE7",
+                RightIconResName = "RequestCardDialog_CASE7",
+                ItemAction = new Action(() =>
+                {
+                    ShowRequestCardDialog(DialogCase.CASE7);
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"RequestCardDialog CASE8",
-            //    RightIconResName = "RequestCardDialog_CASE8",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowRequestCardDialog(DialogCase.CASE8);
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"RequestCardDialog CASE8",
+                RightIconResName = "RequestCardDialog_CASE8",
+                ItemAction = new Action(() =>
+                {
+                    ShowRequestCardDialog(DialogCase.CASE8);
+                })
+            });
 
             #endregion
 
             #region RequestAliPayWechatDialog
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"RequestAliPayWechatDialog1_None",
-            //    RightIconResName = "RequestAliPayWechatDialog",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowRequestAliPayWechat("abcdef1234567889", true, true, Entities.ResultStatus.None);
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"RequestAliPayWechatDialog1_None",
+                RightIconResName = "RequestAliPayWechatDialog",
+                ItemAction = new Action(() =>
+                {
+                    ShowRequestAliPayWechat("abcdef1234567889", true, true, Entities.ResultStatus.None);
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"RequestAliPayWechatDialog2_Declined",
-            //    RightIconResName = "RequestAliPayWechatDialog",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowRequestAliPayWechat("abcdef1234567889", true, true, Entities.ResultStatus.Declined);
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"RequestAliPayWechatDialog2_Declined",
+                RightIconResName = "RequestAliPayWechatDialog",
+                ItemAction = new Action(() =>
+                {
+                    ShowRequestAliPayWechat("abcdef1234567889", true, true, Entities.ResultStatus.Declined);
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"RequestAliPayWechatDialog3_Running",
-            //    RightIconResName = "RequestAliPayWechatDialog",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowRequestAliPayWechat("abcdef1234567889", true, true, Entities.ResultStatus.Running);
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"RequestAliPayWechatDialog3_Running",
+                RightIconResName = "RequestAliPayWechatDialog",
+                ItemAction = new Action(() =>
+                {
+                    ShowRequestAliPayWechat("abcdef1234567889", true, true, Entities.ResultStatus.Running);
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"RequestAliPayWechatDialog4_Approval",
-            //    RightIconResName = "RequestAliPayWechatDialog",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowRequestAliPayWechat("abcdef1234567889", true, true, Entities.ResultStatus.Approval);
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"RequestAliPayWechatDialog4_Approval",
+                RightIconResName = "RequestAliPayWechatDialog",
+                ItemAction = new Action(() =>
+                {
+                    ShowRequestAliPayWechat("abcdef1234567889", true, true, Entities.ResultStatus.Approval);
+                })
+            });
 
             #endregion
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"ListCardBrandDialog",
-            //    RightIconResName = "",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowListCardBrandDialog();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"ListCardBrandDialog",
+                RightIconResName = "",
+                ItemAction = new Action(() =>
+                {
+                    ShowListCardBrandDialog();
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"SurchargeFeeDetailDialog",
-            //    RightIconResName = "",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowSurchargeFeeDetailDialog();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"SurchargeFeeDetailDialog",
+                RightIconResName = "",
+                ItemAction = new Action(() =>
+                {
+                    ShowSurchargeFeeDetailDialog();
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"RemoveSurchargeDialog",
-            //    RightIconResName = "",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowRemoveSurchargeDialog();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"RemoveSurchargeDialog",
+                RightIconResName = "",
+                ItemAction = new Action(() =>
+                {
+                    ShowRemoveSurchargeDialog();
+                })
+            });
 
             #region MerchantSwipeCardDialog // work later for a8900
 
@@ -1358,8 +1358,8 @@ namespace CloudBanking.UITestApp
 
         void InitCommonDialogsData()
         {
-#if false
-            #region InputDialogs // done a8900
+#if false //test again for a8900 + a920pro
+            #region InputDialogs
 
             _lData.Add(new ScreenViewModel()
             {
@@ -1374,39 +1374,36 @@ namespace CloudBanking.UITestApp
             #endregion
 #endif
 
-#if false
-            #region LogonDialog //work later for a8900
+#if true //test again for a8900 + a920pro
+            #region LogonDialog 
 
-            //work later for a8900
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"SingleUserLoginDialog",
-            //    RightIconResName = "SingleUserLoginDialog",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowSingleUserLoginDialog();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"SingleUserLoginDialog",
+                RightIconResName = "SingleUserLoginDialog",
+                ItemAction = new Action(() =>
+                {
+                    ShowSingleUserLoginDialog();
+                })
+            });
 
-            //work later for a8900
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"EnterUserPasscodeDialog",
-            //    RightIconResName = "",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowEnterUserPasscodeDialog();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"EnterUserPasscodeDialog",
+                RightIconResName = "",
+                ItemAction = new Action(() =>
+                {
+                    ShowEnterUserPasscodeDialog();
+                })
+            });
 
-            //done for a8900
             _lData.Add(new ScreenViewModel()
             {
                 Title = $"LogonDialog Case01",
                 RightIconResName = "",
                 ItemAction = new Action(() =>
                 {
-                    ShowLogonDialog();
+                    ShowLogonDialog(DialogCase.CASE1);
                 })
             });
 
@@ -1416,7 +1413,7 @@ namespace CloudBanking.UITestApp
                 RightIconResName = "",
                 ItemAction = new Action(() =>
                 {
-                    ShowLogonDialog();
+                    ShowLogonDialog(DialogCase.CASE2);
                 })
             });
 
@@ -1426,13 +1423,13 @@ namespace CloudBanking.UITestApp
                 RightIconResName = "",
                 ItemAction = new Action(() =>
                 {
-                    ShowLogonDialog();
+                    ShowLogonDialog(DialogCase.CASE3);
                 })
             });
             #endregion
 #endif
 
-#if false
+#if false //test again for a8900 + a920pro
             #region GetAmountDialog
 
             _lData.Add(new ScreenViewModel()
@@ -1467,7 +1464,7 @@ namespace CloudBanking.UITestApp
             #endregion
 #endif
 
-#if false 
+#if false //test again for a8900 + a920pro
 
             #region ApprovalDialog // done for a8900
 
@@ -1481,55 +1478,55 @@ namespace CloudBanking.UITestApp
                 })
             });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"ApprovalDialog GiftRechargeOne",
-            //    RightIconResName = "",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowApprovalDialog(TrasactionCase.GiftRechargeOne);
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"ApprovalDialog GiftRechargeOne",
+                RightIconResName = "",
+                ItemAction = new Action(() =>
+                {
+                    ShowApprovalDialog(TrasactionCase.GiftRechargeOne);
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"ApprovalDialog GiftRechargeTwo",
-            //    RightIconResName = "",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowApprovalDialog(TrasactionCase.GiftRechargeTwo);
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"ApprovalDialog GiftRechargeTwo",
+                RightIconResName = "",
+                ItemAction = new Action(() =>
+                {
+                    ShowApprovalDialog(TrasactionCase.GiftRechargeTwo);
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"ApprovalDialog GiftActiveRecharge_accepted",
-            //    RightIconResName = "",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowApprovalDialog(TrasactionCase.GiftActiveRecharge_accepted);
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"ApprovalDialog GiftActiveRecharge_accepted",
+                RightIconResName = "",
+                ItemAction = new Action(() =>
+                {
+                    ShowApprovalDialog(TrasactionCase.GiftActiveRecharge_accepted);
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"ApprovalDialog GiftActiveRecharge_declined",
-            //    RightIconResName = "",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowApprovalDialog(TrasactionCase.GiftActiveRecharge_declined);
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"ApprovalDialog GiftActiveRecharge_declined",
+                RightIconResName = "",
+                ItemAction = new Action(() =>
+                {
+                    ShowApprovalDialog(TrasactionCase.GiftActiveRecharge_declined);
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"ApprovalDialog BalanceInquire",
-            //    RightIconResName = "",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowApprovalDialog(TrasactionCase.BalanceInquire);
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"ApprovalDialog BalanceInquire",
+                RightIconResName = "",
+                ItemAction = new Action(() =>
+                {
+                    ShowApprovalDialog(TrasactionCase.BalanceInquire);
+                })
+            });
 
             _lData.Add(new ScreenViewModel()
             {
@@ -1565,7 +1562,7 @@ namespace CloudBanking.UITestApp
 
 #endif
 
-#if false    // done for a8900
+#if false    //test again for a8900 + a920pro
 
             #region MessageDialog 
 
@@ -1891,7 +1888,7 @@ namespace CloudBanking.UITestApp
 #endif
 
 
-#if false   // done for a8900
+#if false   //test again for a8900 + a920pro
 
             #region ProcessMessageDialog
 
@@ -1949,7 +1946,7 @@ namespace CloudBanking.UITestApp
 #endif
 
 
-#if false //  done for a8900
+#if false //test again for a8900 + a920pro
 
             #region DynamicOptionDialog 
 
@@ -2017,7 +2014,7 @@ namespace CloudBanking.UITestApp
 #endif
 
 
-#if false    //done for a8900
+#if false    //test again for a8900 + a920pro
 
             #region EnterPin
 
@@ -2073,7 +2070,7 @@ namespace CloudBanking.UITestApp
             #endregion
 #endif
 
-#if false //done for a8900
+#if false //test again for a8900 + a920pro
 
             #region DCC
 
@@ -2123,35 +2120,35 @@ namespace CloudBanking.UITestApp
             #endregion
 
 #endif
-            _lData.Add(new ScreenViewModel()
-            {
-                Title = $"SelectPaymentModeDialog",
-                RightIconResName = "",
-                ItemAction = new Action(() =>
-                {
-                    ShowSelectPaymentModeDialog();
-                })
-            });
+            //_lData.Add(new ScreenViewModel()
+            //{
+            //    Title = $"SelectPaymentModeDialog",
+            //    RightIconResName = "",
+            //    ItemAction = new Action(() =>
+            //    {
+            //        ShowSelectPaymentModeDialog();
+            //    })
+            //});
 
-            _lData.Add(new ScreenViewModel()
-            {
-                Title = $"SelectApplicationTypeDialog",
-                RightIconResName = "",
-                ItemAction = new Action(() =>
-                {
-                    ShowSelectApplicationTypeDialog();
-                })
-            });
+            //_lData.Add(new ScreenViewModel()
+            //{
+            //    Title = $"SelectApplicationTypeDialog",
+            //    RightIconResName = "",
+            //    ItemAction = new Action(() =>
+            //    {
+            //        ShowSelectApplicationTypeDialog();
+            //    })
+            //});
 
-            _lData.Add(new ScreenViewModel()
-            {
-                Title = $"SelectProcessorDialog",
-                RightIconResName = "",
-                ItemAction = new Action(() =>
-                {
-                    ShowSelectProcessorDialog();
-                })
-            });
+            //_lData.Add(new ScreenViewModel()
+            //{
+            //    Title = $"SelectProcessorDialog",
+            //    RightIconResName = "",
+            //    ItemAction = new Action(() =>
+            //    {
+            //        ShowSelectProcessorDialog();
+            //    })
+            //});
         }
 
         void InitSetupDataFlow()
@@ -2161,105 +2158,105 @@ namespace CloudBanking.UITestApp
 
             #region Setup Flow
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"TMSResultDialog",
-            //    RightIconResName = "",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowTMSResultDialog();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"TMSResultDialog",
+                RightIconResName = "",
+                ItemAction = new Action(() =>
+                {
+                    ShowTMSResultDialog();
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"SetupMerchantAccessDialog",
-            //    RightIconResName = "",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowSetupMerchantAccessDialog();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"SetupMerchantAccessDialog",
+                RightIconResName = "",
+                ItemAction = new Action(() =>
+                {
+                    ShowSetupMerchantAccessDialog();
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"ShellStandardSetupDialog",
-            //    RightIconResName = "",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowShellStandardSetupDialog();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"ShellStandardSetupDialog",
+                RightIconResName = "",
+                ItemAction = new Action(() =>
+                {
+                    ShowShellStandardSetupDialog();
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"StandardSetupDialog_PullConnections",
-            //    RightIconResName = "StandardSetupDialog",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowPullConnections();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"StandardSetupDialog_PullConnections",
+                RightIconResName = "StandardSetupDialog",
+                ItemAction = new Action(() =>
+                {
+                    ShowPullConnections();
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"StandardSetupDialog_PrintHeaderSetup",
-            //    RightIconResName = "StandardSetupDialog",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowPrintHeaderSetup();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"StandardSetupDialog_PrintHeaderSetup",
+                RightIconResName = "StandardSetupDialog",
+                ItemAction = new Action(() =>
+                {
+                    ShowPrintHeaderSetup();
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"StandardSetupDialog_TerminalInfo",
-            //    RightIconResName = "StandardSetupDialog",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowTerminalInfo();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"StandardSetupDialog_TerminalInfo",
+                RightIconResName = "StandardSetupDialog",
+                ItemAction = new Action(() =>
+                {
+                    ShowTerminalInfo();
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"StandardSetupDialog_SecurityInfo",
-            //    RightIconResName = "StandardSetupDialog",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowSecurityInfo();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"StandardSetupDialog_SecurityInfo",
+                RightIconResName = "StandardSetupDialog",
+                ItemAction = new Action(() =>
+                {
+                    ShowSecurityInfo();
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"StandardSetupDialog_MerchantInfo",
-            //    RightIconResName = "StandardSetupDialog",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        MerchantInfo();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"StandardSetupDialog_MerchantInfo",
+                RightIconResName = "StandardSetupDialog",
+                ItemAction = new Action(() =>
+                {
+                    MerchantInfo();
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"MenuDialog_SetupInfo",
-            //    RightIconResName = "MenuDialog",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        SetupInfo();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"MenuDialog_SetupInfo",
+                RightIconResName = "MenuDialog",
+                ItemAction = new Action(() =>
+                {
+                    SetupInfo();
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"MenuDialog_SetupMenu",
-            //    RightIconResName = "MenuDialog",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        SetupMenu();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"MenuDialog_SetupMenu",
+                RightIconResName = "MenuDialog",
+                ItemAction = new Action(() =>
+                {
+                    SetupMenu();
+                })
+            });
 
             #endregion
 
@@ -2273,15 +2270,15 @@ namespace CloudBanking.UITestApp
 
             #region Report Flow
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"SalesShiftDialog",
-            //    RightIconResName = "",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowSalesShiftDialog();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"SalesShiftDialog",
+                RightIconResName = "",
+                ItemAction = new Action(() =>
+                {
+                    ShowSalesShiftDialog();
+                })
+            });
 
             _lData.Add(new ScreenViewModel()
             {
@@ -2328,65 +2325,65 @@ namespace CloudBanking.UITestApp
             });
 #endif
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"ListPaymentDialog",
-            //    RightIconResName = "ListPaymentDialog",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ListPaymentRecordDialog();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"ListPaymentDialog",
+                RightIconResName = "ListPaymentDialog",
+                ItemAction = new Action(() =>
+                {
+                    ListPaymentRecordDialog();
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"PreAuthCompletePreAuthInfoDialog",
-            //    RightIconResName = "",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowPreAuthCompletePreAuthInfoDialog();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"PreAuthCompletePreAuthInfoDialog",
+                RightIconResName = "",
+                ItemAction = new Action(() =>
+                {
+                    ShowPreAuthCompletePreAuthInfoDialog();
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"ListPaymentDialog",
-            //    RightIconResName = "list_payment_dialog",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowListPaymentDialog();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"ListPaymentDialog",
+                RightIconResName = "list_payment_dialog",
+                ItemAction = new Action(() =>
+                {
+                    ShowListPaymentDialog();
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"PreAuthCompleGetNewAmountDialog PreAuthPartial CASE01",
-            //    RightIconResName = "",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        PreAuthItemGetNewAmount(DialogCase.CASE1);
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"PreAuthCompleGetNewAmountDialog PreAuthPartial CASE01",
+                RightIconResName = "",
+                ItemAction = new Action(() =>
+                {
+                    PreAuthItemGetNewAmount(DialogCase.CASE1);
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"PreAuthCompleGetNewAmountDialog PreAuthComplete CASE02",
-            //    RightIconResName = "",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        PreAuthItemGetNewAmount(DialogCase.CASE2);
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"PreAuthCompleGetNewAmountDialog PreAuthComplete CASE02",
+                RightIconResName = "",
+                ItemAction = new Action(() =>
+                {
+                    PreAuthItemGetNewAmount(DialogCase.CASE2);
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"PreAuthCompleGetNewAmountDialog PreAuthPartial CASE03",
-            //    RightIconResName = "",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        PreAuthItemGetNewAmount(DialogCase.CASE3);
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"PreAuthCompleGetNewAmountDialog PreAuthPartial CASE03",
+                RightIconResName = "",
+                ItemAction = new Action(() =>
+                {
+                    PreAuthItemGetNewAmount(DialogCase.CASE3);
+                })
+            });
 
             _lData.Add(new ScreenViewModel()
             {
@@ -2408,15 +2405,15 @@ namespace CloudBanking.UITestApp
                 })
             });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"FindPurchaseOptionDialog",
-            //    RightIconResName = "find_purchase_option",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowSearchOptions();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"FindPurchaseOptionDialog",
+                RightIconResName = "find_purchase_option",
+                ItemAction = new Action(() =>
+                {
+                    ShowSearchOptions();
+                })
+            });
 
             _lData.Add(new ScreenViewModel()
             {
@@ -2440,6 +2437,26 @@ namespace CloudBanking.UITestApp
 #if true    // 
 
             #region Refund flow
+
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"GetAmountRefundAlipayWeChatDialog",
+                RightIconResName = "GetAmountRefundAlipayWeChatDialog",
+                ItemAction = new Action(() =>
+                {
+                    ShowGetAmountRefundAlipayWeChatDialog();
+                })
+            });
+
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"RefundPurchaseInfoDialog",
+                RightIconResName = "RefundPurchaseInfoDialog",
+                ItemAction = new Action(() =>
+                {
+                    ShowRefundPurchaseInfoDialog();
+                })
+            });
 
             //_lData.Add(new ScreenViewModel()
             //{
@@ -2531,35 +2548,35 @@ namespace CloudBanking.UITestApp
             //    })
             //});
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"AdvancedSearchDialog",
-            //    RightIconResName = "AdvancedSearchDialog",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowAdvancedSearchDialog();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"AdvancedSearchDialog",
+                RightIconResName = "AdvancedSearchDialog",
+                ItemAction = new Action(() =>
+                {
+                    ShowAdvancedSearchDialog();
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"GetAmountRefundAlipayWeChatDialog 01",
-            //    RightIconResName = "GetAmountRefundAlipayWeChatDialog",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowGetAmountRefundAlipayWeChatDialog_01();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"GetAmountRefundAlipayWeChatDialog 01",
+                RightIconResName = "GetAmountRefundAlipayWeChatDialog",
+                ItemAction = new Action(() =>
+                {
+                    ShowGetAmountRefundAlipayWeChatDialog_01();
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"GetAmountRefundAlipayWeChatDialog 02",
-            //    RightIconResName = "GetAmountRefundAlipayWeChatDialog",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowGetAmountRefundAlipayWeChatDialog_02();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"GetAmountRefundAlipayWeChatDialog 02",
+                RightIconResName = "GetAmountRefundAlipayWeChatDialog",
+                ItemAction = new Action(() =>
+                {
+                    ShowGetAmountRefundAlipayWeChatDialog_02();
+                })
+            });
 
 
             _lData.Add(new ScreenViewModel()
@@ -2583,35 +2600,35 @@ namespace CloudBanking.UITestApp
                 })
             });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"RefundNFCDialog",
-            //    RightIconResName = "RefundNFCDialog",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowRefundNFCDialog();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"RefundNFCDialog",
+                RightIconResName = "RefundNFCDialog",
+                ItemAction = new Action(() =>
+                {
+                    ShowRefundNFCDialog();
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"RefundSeachResultDialog",
-            //    RightIconResName = "RefundSeachResultDialog",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowRefundSeachResultDialog();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"RefundSeachResultDialog",
+                RightIconResName = "RefundSeachResultDialog",
+                ItemAction = new Action(() =>
+                {
+                    ShowRefundSeachResultDialog();
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"AccessCodeEnterDialog",
-            //    RightIconResName = "AccessCodeEnterDialog",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        GetRefundAccessCode();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"AccessCodeEnterDialog",
+                RightIconResName = "AccessCodeEnterDialog",
+                ItemAction = new Action(() =>
+                {
+                    GetRefundAccessCode();
+                })
+            });
 
             #endregion
 
@@ -2626,55 +2643,55 @@ namespace CloudBanking.UITestApp
 
             #region MOTO FLOW
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"SelectMoto",
-            //    RightIconResName = "select_moto",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowSelectMoto();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"SelectMoto",
+                RightIconResName = "select_moto",
+                ItemAction = new Action(() =>
+                {
+                    ShowSelectMoto();
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"SelectDate",
-            //    RightIconResName = "select_date",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowSelectDate();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"SelectDate",
+                RightIconResName = "select_date",
+                ItemAction = new Action(() =>
+                {
+                    ShowSelectDate();
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"EntryExpiryDateDialog",
-            //    RightIconResName = "EntryExpiryDateDialog",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowEntryExpiryDateDialog();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"EntryExpiryDateDialog",
+                RightIconResName = "EntryExpiryDateDialog",
+                ItemAction = new Action(() =>
+                {
+                    ShowEntryExpiryDateDialog();
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"EntryCVVDialog",
-            //    RightIconResName = "EntryCVVDialog",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowEntryCVVDialog();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"EntryCVVDialog",
+                RightIconResName = "EntryCVVDialog",
+                ItemAction = new Action(() =>
+                {
+                    ShowEntryCVVDialog();
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"StandardSetupDialog",
-            //    RightIconResName = "StandardSetupDialog",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowStandardSetupDialog();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"StandardSetupDialog",
+                RightIconResName = "StandardSetupDialog",
+                ItemAction = new Action(() =>
+                {
+                    ShowStandardSetupDialog();
+                })
+            });
             #endregion
 #endif
 
@@ -2688,55 +2705,55 @@ namespace CloudBanking.UITestApp
 
             #region Settlement & Reprint
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"PrintPreviewDialog",
-            //    RightIconResName = "",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowPrintPreviewDialog();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"PrintPreviewDialog",
+                RightIconResName = "",
+                ItemAction = new Action(() =>
+                {
+                    ShowPrintPreviewDialog();
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"SettlementApprovalDialog",
-            //    RightIconResName = "SettlementApprovalDialog",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        SettlementApproval();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"SettlementApprovalDialog",
+                RightIconResName = "SettlementApprovalDialog",
+                ItemAction = new Action(() =>
+                {
+                    SettlementApproval();
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"SettlementApprovalDialog CASE1",
-            //    RightIconResName = "SettlementApprovalDialog_CASE1",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowSettlementApprovalDialog(DialogCase.CASE1);
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"SettlementApprovalDialog CASE1",
+                RightIconResName = "SettlementApprovalDialog_CASE1",
+                ItemAction = new Action(() =>
+                {
+                    ShowSettlementApprovalDialog(DialogCase.CASE1);
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"SettlementApprovalDialog CASE2",
-            //    RightIconResName = "SettlementApprovalDialog_CASE2",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowSettlementApprovalDialog(DialogCase.CASE2);
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"SettlementApprovalDialog CASE2",
+                RightIconResName = "SettlementApprovalDialog_CASE2",
+                ItemAction = new Action(() =>
+                {
+                    ShowSettlementApprovalDialog(DialogCase.CASE2);
+                })
+            });
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"Settlement Options",
-            //    RightIconResName = "settlement_select_options",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowSettlementOptions();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"Settlement Options",
+                RightIconResName = "settlement_select_options",
+                ItemAction = new Action(() =>
+                {
+                    ShowSettlementOptions();
+                })
+            });
 
             _lData.Add(new ScreenViewModel()
             {
@@ -4107,21 +4124,21 @@ namespace CloudBanking.UITestApp
             #endregion
 #endif
 
-            //InitCommonDialogsData(); // done for a8900
+            //InitCommonDialogsData(); //test again for a8900 + a920pro
 
-            //InitPurchaseMainFlowData(); // Purchase Main Flow // done for a8900
+            //InitPurchaseMainFlowData(); //test again for a8900 + a920pro
 
-            //InitRequestCardData(); // Request Card // done for a8900
+            //InitRequestCardData(); //test again for a8900 + a920pro
 
-            //InitSetupDataFlow(); // done for a8900
+            //InitSetupDataFlow(); //test again for a8900 + a920pro
 
-            //InitReportFlowData();// done for a8900
+            //InitReportFlowData();//test again for a8900 + a920pro
 
-            //InitRefundFlowData();// done for a8900
+            InitRefundFlowData();//test again for a8900 + a920pro
 
-            //InitPreauthFlowData(); // done for a8900
+            //InitPreauthFlowData(); //test again for a8900 + a920pro
 
-            //InitMotoFlowData();// done for a8900
+            //InitMotoFlowData();//test again for a8900 + a920pro
 
             //InitSettleReprintFlowData();//  done for a8900
 

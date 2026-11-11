@@ -40,6 +40,7 @@ namespace CloudBanking.UITestApp
 #if true
             var mainResult = StringIds.STRING_APPROVED.GetString();
             var fCustomerPrint = true;
+            long lamount = 15000;
 
             var secondaryRes = Localize.GetString(fCustomerPrint ? StringIds.STRING_PRINTCUSTOMERRECEIPT : StringIds.STRING_PRINTMERCHANTRECEIPT);
 
@@ -835,6 +836,133 @@ namespace CloudBanking.UITestApp
 
             }, true, false, dialogData);
 #endif
+        }
+
+        void ShowRefundPurchaseInfoDialog()
+        {
+            FunctionType functionType = FunctionType.RefundPreAuthComplete;
+            long totalAmount = 13800;
+            RecordViewModel record = new RecordViewModel()
+            {
+                CustomerReferenceType = 1,
+                lszCustomerReference = "1234567890"
+               
+            };
+
+            var titleId = functionType == FunctionType.RefundPreAuthComplete
+                ? StringIds.STRING_REFUND_PREAUTH_COMPLETE
+                : StringIds.STRING_REFUND_PURCHASE;
+
+            var dlgData = new RefundPurchaseInfoDlgData()
+            {
+                EmployeeName = "LOI TRUONG",
+                Reference = "6789",
+                TotalAmount = 13800,
+                ListPurchase = new List<LeftRightTextCheckIconModel>()
+                {
+                    new LeftRightTextCheckIconModel()
+                    {
+                         Id = nameof(record.lAmount),
+                        Title = StringIds.STRING_PURCHASE,
+                        Value = record.lAmount.ToFormatLocalCurrencyAmount(),
+                        HasCheckbox = false,
+                        IsChecked = false
+                    },
+                    new LeftRightTextCheckIconModel()
+                    {
+                        Id = nameof(record.lCashOut),
+                        Title = StringIds.STRING_CASHOUT,
+                        Value = record.lCashOut.ToFormatLocalCurrencyAmount(),
+                        HasCheckbox = false,
+                        IsChecked = false
+                    },
+                    new LeftRightTextCheckIconModel()
+                    {
+                        Id = nameof(record.lCashOutFee),
+                        Title = StringIds.STRING_CASHOUT_FEE,
+                        Value = record.lCashOutFee.ToFormatLocalCurrencyAmount(),
+                        HasCheckbox = false,
+                        IsChecked = false
+                    },
+                    new LeftRightTextCheckIconModel()
+                    {
+                        Id = nameof(record.lCashOutSurchargeFee),
+                        Title = StringIds.STRING_CASHOUT_SURCHARGE,
+                        Value = record.lCashOutSurchargeFee.ToFormatLocalCurrencyAmount(),
+                        HasCheckbox = false,
+                        IsChecked = false
+                    },
+                    new LeftRightTextCheckIconModel()
+                    {
+                        Id = nameof(record.lSurChargeTax),
+                        Title = StringIds.STRING_SURCHARGE,
+                        Value = record.lSurChargeTax.ToFormatLocalCurrencyAmount(),
+                        HasCheckbox = false,
+                        IsChecked = false
+                    },
+                    new LeftRightTextCheckIconModel()
+                    {
+                        Id = nameof(record.lDiscount),
+                        Title = StringIds.STRING_DISCOUNT,
+                        Value = record.lDiscount.ToFormatLocalCurrencyAmount(),
+                        HasCheckbox = false,
+                        IsChecked = false
+                    },
+                    new LeftRightTextCheckIconModel()
+                    {
+                        IsActualTitle = true,
+                    Title = Localize.GetString(StringIds.STRING_SALESSUMMARY_TOTALREFUND),
+                    Value = totalAmount.ToFormatLocalCurrencyAmount(),
+                    HasBottomLine = false,
+                    HasCheckbox = false,
+                    IsChecked = false,
+                    IsBoldAll = true,
+                    IsBottomRadiusBackground = true
+                    },
+                }
+            };
+
+            DialogBuilder.Show(IPayDialog.REFUND_PURCHASE_INFO_DIALOG, titleId, (iResult, args) =>
+            {
+                //RefundPurchaseInfoDialog
+            }, true, false, dlgData);
+        }
+
+        void ShowGetAmountRefundAlipayWeChatDialog()
+        {
+            RefundAlipayWechatDlgData refundAlipayWechatDlgData = new RefundAlipayWechatDlgData();
+            bool fAlipay = true;
+            bool fManual = true;
+
+            string titleDialog = string.Empty;
+
+            var functionTypeRefund = FunctionType.AlipayRefund;
+
+            switch (functionTypeRefund)
+            {
+                case FunctionType.WechatRefund:
+                case FunctionType.AlipayRefund:
+
+                    titleDialog = functionTypeRefund == FunctionType.AlipayRefund ? StringIds.STRING_ALIPAY_REFUND : StringIds.STRING_WECHAT_REFUND;
+                    refundAlipayWechatDlgData.IsShowOriginalAmount = true;
+                    break;
+
+                case FunctionType.CentrapayRefund:
+
+                    titleDialog = StringIds.STRING_CENTRAPAY_REFUND;
+                    break;
+
+                case FunctionType.DirectPayRefund:
+
+                    titleDialog = StringIds.STRING_DIRECT_PAY_REFUND;
+                    break;
+            }
+
+            DialogBuilder.Show(IPayDialog.GET_AMOUNT_REFUND_ALIPAY_WECHAT, titleDialog, (iResult, args) =>
+            {
+                //GetAmountRefundAlipayWeChatDialog
+            }, true, false, refundAlipayWechatDlgData, fAlipay, fManual);
+
         }
     }
 }

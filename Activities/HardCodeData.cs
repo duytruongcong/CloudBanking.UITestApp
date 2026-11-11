@@ -30,91 +30,91 @@ namespace CloudBanking.UITestApp
             ApprovalDlgData DlgData = new ApprovalDlgData();
 
             //03 cases for print stage
-            //PrintStage printStage = PrintStage.PrintPrompt;
+            PrintStage printStage = PrintStage.PrintPrompt;
             //PrintStage printStage = PrintStage.Printing;
-            PrintStage printStage = PrintStage.PrintComplete;
+            //PrintStage printStage = PrintStage.PrintComplete;
 
             switch (transactionCase)
             {
-                //case TrasactionCase.GiftRechargeOne:
-                //    DlgData.PrintStage = printStage;
-                //    DlgData.HeaderTitleStringId = StringIds.STRING_GIFT_CARD;
-                //    DlgData.lpszAboveMainString = StringIds.STRING_RECHARGE.GetString().ToUpperInvariant();
-                //    DlgData.IdBitmap = GlobalResource.MB_ICONAPPROVAL_BMP;
-                //    DlgData.lszMainString = Localize.GetString(StringIds.STRING_ACCEPTED);
-                //    DlgData.lPurchaseApproval = 11000;
-                //    DlgData.fApproved = true;
-                //    DlgData.lpszThirdResult = Localize.GetString(StringIds.STRING_PRINT_MERCHANT_COPY);
-                //    DlgData.FunctionType = FunctionType.GiftReload;
-                //    break;
+                case TrasactionCase.GiftRechargeOne:
+                    DlgData.PrintStage = printStage;
+                    DlgData.HeaderTitleStringId = StringIds.STRING_GIFT_CARD;
+                    DlgData.lpszAboveMainString = StringIds.STRING_RECHARGE.GetString().ToUpperInvariant();
+                    DlgData.IdBitmap = GlobalResource.MB_ICONAPPROVAL_BMP;
+                    DlgData.lszMainString = Localize.GetString(StringIds.STRING_ACCEPTED);
+                    DlgData.lPurchaseApproval = 11000;
+                    DlgData.fApproved = true;
+                    DlgData.lpszThirdResult = Localize.GetString(StringIds.STRING_PRINT_MERCHANT_COPY);
+                    DlgData.FunctionType = FunctionType.GiftReload;
+                    break;
 
-                //case TrasactionCase.GiftRechargeTwo:
-                //    DlgData.PrintStage = printStage;
-                //    DlgData.HeaderTitleStringId = StringIds.STRING_RECHARGE_PAYMENT;
-                //    DlgData.lpszAboveMainString = StringIds.STRING_RECHARGE_PAYMENT.GetString().ToUpperInvariant();
-                //    DlgData.IdBitmap = GlobalResource.MB_ICONAPPROVAL_BMP;
-                //    DlgData.lszMainString = Localize.GetString(StringIds.STRING_ACCEPTED);
-                //    DlgData.lpszThirdResult = Localize.GetString(StringIds.STRING_PRINT_MERCHANT_COPY);
-                //    DlgData.lPurchaseApproval = 11000;
-                //    DlgData.fApproved = true;
-                //    DlgData.FunctionType = FunctionType.GiftReload;
-                //    DlgData.FullBottomBtnStringId = StringIds.STRING_RECHARGE_GIFT_CARD;
-                //    break;
+                case TrasactionCase.GiftRechargeTwo:
+                    DlgData.PrintStage = printStage;
+                    DlgData.HeaderTitleStringId = StringIds.STRING_RECHARGE_PAYMENT;
+                    DlgData.lpszAboveMainString = StringIds.STRING_RECHARGE_PAYMENT.GetString().ToUpperInvariant();
+                    DlgData.IdBitmap = GlobalResource.MB_ICONAPPROVAL_BMP;
+                    DlgData.lszMainString = Localize.GetString(StringIds.STRING_ACCEPTED);
+                    DlgData.lpszThirdResult = Localize.GetString(StringIds.STRING_PRINT_MERCHANT_COPY);
+                    DlgData.lPurchaseApproval = 11000;
+                    DlgData.fApproved = true;
+                    DlgData.FunctionType = FunctionType.GiftReload;
+                    //DlgData.FullBottomBtnStringId = StringIds.STRING_RECHARGE_GIFT_CARD;
+                    break;
 
-                //case TrasactionCase.GiftActiveRecharge_accepted:
-                //    DlgData.PrintStage = printStage;
-                //    DlgData.HeaderTitleStringId = StringIds.STRING_GIFT_CARD;
-                //    DlgData.lpszAboveMainString = StringIds.STRING_GIFT_CARD_ACTIVATE;
-                //    DlgData.IdBitmap = GlobalResource.MB_ICONAPPROVAL_BMP;
-                //    DlgData.lszMainString = Localize.GetString(StringIds.STRING_ACCEPTED);
-                //    DlgData.lpszThirdResult = Localize.GetString(StringIds.STRING_PRINT_MERCHANT_COPY);
-                //    DlgData.fApproved = true;
-                //    DlgData.fShowSingleAction = true;
-                //    DlgData.SingleActionStringId = StringIds.STRING_RECHARGE;
-                //    break;
+                case TrasactionCase.GiftActiveRecharge_accepted:
+                    DlgData.PrintStage = printStage;
+                    DlgData.HeaderTitleStringId = StringIds.STRING_GIFT_CARD;
+                    DlgData.lpszAboveMainString = StringIds.STRING_GIFT_CARD_ACTIVATE;
+                    DlgData.IdBitmap = GlobalResource.MB_ICONAPPROVAL_BMP;
+                    DlgData.lszMainString = Localize.GetString(StringIds.STRING_ACCEPTED);
+                    DlgData.lpszThirdResult = Localize.GetString(StringIds.STRING_PRINT_MERCHANT_COPY);
+                    DlgData.fApproved = true;
+                    DlgData.fShowSingleAction = true;
+                    DlgData.SingleActionStringId = StringIds.STRING_RECHARGE;
+                    break;
 
-                //case TrasactionCase.GiftActiveRecharge_declined:
-                //    DlgData.PrintStage = printStage;
-                //    DlgData.HeaderTitleStringId = StringIds.STRING_GIFT_CARD;
-                //    DlgData.lpszAboveMainString = StringIds.STRING_GIFT_CARD_ACTIVATE;
-                //    DlgData.IdBitmap = GlobalResource.MB_ICONDECLINED_BMP;
-                //    DlgData.lszMainString = Localize.GetString(StringIds.STRING_EMVSTD_DECLINED);
-                //    DlgData.lpszResult = Localize.GetString(StringIds.STRING_TRANSACTIONCANCELLED).ToUpperInvariant();
-                //    DlgData.lpszThirdResult = Localize.GetString(StringIds.STRING_PRINT_MERCHANT_COPY);
-                //    DlgData.fApproved = false;
-                //    break;
+                case TrasactionCase.GiftActiveRecharge_declined:
+                    DlgData.PrintStage = printStage;
+                    DlgData.HeaderTitleStringId = StringIds.STRING_GIFT_CARD;
+                    DlgData.lpszAboveMainString = StringIds.STRING_GIFT_CARD_ACTIVATE;
+                    DlgData.IdBitmap = GlobalResource.MB_ICONDECLINED_BMP;
+                    DlgData.lszMainString = Localize.GetString(StringIds.STRING_EMVSTD_DECLINED);
+                    DlgData.lpszResult = Localize.GetString(StringIds.STRING_TRANSACTIONCANCELLED).ToUpperInvariant();
+                    DlgData.lpszThirdResult = Localize.GetString(StringIds.STRING_PRINT_MERCHANT_COPY);
+                    DlgData.fApproved = false;
+                    break;
 
-                //case TrasactionCase.GiftActive_accepted:
-                //    DlgData.PrintStage = printStage;
-                //    DlgData.HeaderTitleStringId = StringIds.STRING_GIFT_CARD;
-                //    DlgData.lpszAboveMainString = StringIds.STRING_GIFT_CARD_ACTIVATE;
-                //    DlgData.IdBitmap = GlobalResource.MB_ICONAPPROVAL_BMP;
-                //    DlgData.lszMainString = Localize.GetString(StringIds.STRING_ACCEPTED);
-                //    DlgData.lpszThirdResult = Localize.GetString(StringIds.STRING_PRINT_MERCHANT_COPY);
-                //    DlgData.fApproved = true;
-                //    DlgData.fShowSingleAction = false;
-                //    DlgData.SingleActionStringId = StringIds.STRING_RECHARGE;
-                //    break;
+                case TrasactionCase.GiftActive_accepted:
+                    DlgData.PrintStage = printStage;
+                    DlgData.HeaderTitleStringId = StringIds.STRING_GIFT_CARD;
+                    DlgData.lpszAboveMainString = StringIds.STRING_GIFT_CARD_ACTIVATE;
+                    DlgData.IdBitmap = GlobalResource.MB_ICONAPPROVAL_BMP;
+                    DlgData.lszMainString = Localize.GetString(StringIds.STRING_ACCEPTED);
+                    DlgData.lpszThirdResult = Localize.GetString(StringIds.STRING_PRINT_MERCHANT_COPY);
+                    DlgData.fApproved = true;
+                    DlgData.fShowSingleAction = false;
+                    DlgData.SingleActionStringId = StringIds.STRING_RECHARGE;
+                    break;
 
-                //case TrasactionCase.BalanceInquire:
-                //    DlgData.PrintStage = printStage;
-                //    DlgData.HeaderTitleStringId = StringIds.STRING_BALANCE_ENQUIRY;
-                //    DlgData.lpszAboveMainString = StringIds.STRING_RECHARGE_PAYMENT.GetString().ToUpperInvariant();
-                //    DlgData.IdBitmap = GlobalResource.MB_ICONAPPROVAL_BMP;
-                //    DlgData.lszMainString = Localize.GetString(StringIds.STRING_ACCEPTED);
-                //    DlgData.lPurchaseApproval = 11000;
-                //    DlgData.lpszThirdResult = Localize.GetString(StringIds.STRING_PRINT_MERCHANT_COPY);
-                //    DlgData.fApproved = true;
-                //    DlgData.FunctionType = FunctionType.BalanceInquire;
+                case TrasactionCase.BalanceInquire:
+                    DlgData.PrintStage = printStage;
+                    DlgData.HeaderTitleStringId = StringIds.STRING_BALANCE_ENQUIRY;
+                    DlgData.lpszAboveMainString = StringIds.STRING_RECHARGE_PAYMENT.GetString().ToUpperInvariant();
+                    DlgData.IdBitmap = GlobalResource.MB_ICONAPPROVAL_BMP;
+                    DlgData.lszMainString = Localize.GetString(StringIds.STRING_ACCEPTED);
+                    DlgData.lPurchaseApproval = 11000;
+                    DlgData.lpszThirdResult = Localize.GetString(StringIds.STRING_PRINT_MERCHANT_COPY);
+                    DlgData.fApproved = true;
+                    DlgData.FunctionType = FunctionType.BalanceInquire;
 
-                //    DlgData.fShowBalanceDetails = true;
-                //    DlgData.BalancePrimaryTitleStringId = StringIds.STRING_LEDGER_BALANCE;
-                //    DlgData.BalancePrimaryTypeStringId = StringIds.STRING_DEBIT;
-                //    DlgData.BalancePrimaryValue = 13800;
-                //    DlgData.BalanceSecondaryTitleStringId = StringIds.STRING_CLEARED_FUNDS_BALANCE;
-                //    DlgData.BalanceSecondaryTypeStringId = StringIds.STRING_CREDIT;
-                //    DlgData.BalanceSecondaryValue = 11000;
-                //    break;
+                    DlgData.fShowBalanceDetails = true;
+                    DlgData.BalancePrimaryTitleStringId = StringIds.STRING_LEDGER_BALANCE;
+                    DlgData.BalancePrimaryTypeStringId = StringIds.STRING_DEBIT;
+                    DlgData.BalancePrimaryValue = 13800;
+                    DlgData.BalanceSecondaryTitleStringId = StringIds.STRING_CLEARED_FUNDS_BALANCE;
+                    DlgData.BalanceSecondaryTypeStringId = StringIds.STRING_CREDIT;
+                    DlgData.BalanceSecondaryValue = 11000;
+                    break;
 
                 case TrasactionCase.PreAuthCancel:
                     DlgData.PrintStage = printStage;
@@ -259,8 +259,8 @@ namespace CloudBanking.UITestApp
                 case DialogCase.CASE1:
                     trasactionCase = TrasactionCase.GiftRechargeOne;
                     initDlgData.MainCardTitleId = StringIds.STRING_TAP_INSERT_SWIPE;
-                    //initDlgData.OtherButtonIconId = IconIds.VECTOR_VOUCHER;
-                    //initDlgData.OtherButtonTitleID = StringIds.STRING_VOUCHERS;
+                    initDlgData.OtherButtonIconId = IconIds.VECTOR_VOUCHER;
+                    initDlgData.OtherButtonTitleID = StringIds.STRING_VOUCHERS;
 
                     break;
 
@@ -1268,14 +1268,14 @@ namespace CloudBanking.UITestApp
 
         private void ShowEOVProcessingDialog()
         {
-            var pProcessingData = new ProcessingData();
+            //var pProcessingData = new ProcessingData();
 
-            pProcessingData.Processed = 3;
-            pProcessingData.cPending = 17;
+            //pProcessingData.Processed = 3;
+            //pProcessingData.cPending = 17;
 
-            var enterPinDialog = new EOVProcessingDialog("", null, pProcessingData);
-            enterPinDialog.DialogStyle = DialogStyle.FULLSCREEN;
-            enterPinDialog.Show(this);
+            //var enterPinDialog = new EOVProcessingDialog("", null, pProcessingData);
+            //enterPinDialog.DialogStyle = DialogStyle.FULLSCREEN;
+            //enterPinDialog.Show(this);
         }
 
         private void ShowPresentCardErrorDlg(DialogCase caseDialog)
@@ -2908,6 +2908,7 @@ namespace CloudBanking.UITestApp
             var data = new ReceiptOptionsDlgData();
 
             data.QRReceiptResult = "ReceiptOptionsDialog";
+            data.Amount = 13800;
             switch (caseDialog)
             {
                 case DialogCase.CASE1:
@@ -4264,7 +4265,7 @@ namespace CloudBanking.UITestApp
                 payment = new Payment()
                 {
                     DateTime = DateTime.Now,
-                    //AuthorizationExpiryDate = DateTime.Now,
+                    AuthorizationExpiryDate = DateTime.Now.ToXDateTime().ToXDateStruct().ToXDate(),
                     szReferenceNumber = "12354",
                     Id = 1,
                     IdProcessor = 1,
@@ -4275,7 +4276,7 @@ namespace CloudBanking.UITestApp
                     iAccountTypeCode = 2,
                     lszEndCardNumber = "1234",
                     szApprovalCode = "5544",
-                    //CustomerReferenceType = ReferenceType.Customer,
+                    CustomerReferenceType = 1,
                     lszCustomerReference = "3456",
                     fRefunded = true,
                     szSTAN = "4455",
@@ -4513,7 +4514,7 @@ namespace CloudBanking.UITestApp
                 GuideTitleId = StringIds.STRING_PLACE_SCAN_CODE_INSIDE_THE_SCAN_AREA,
                 ScanTitleId = StringIds.STRING_SCAN_QR_CODE,
                 AboveScanViewTitleId = StringIds.STRING_FIND_PURCHASE,
-                //ManualTitleId = StringIds.STRING_MANUAL_ENTER,
+                ManualTitleId = StringIds.STRING_MANUAL_ENTER,
                 ManualCommand = 0,
                 ManualIconId = string.Empty,
                 fScanAlipayWechat = true
@@ -8244,8 +8245,8 @@ namespace CloudBanking.UITestApp
                 MaxLength = 8,
                 MinLength = 1,
                 LeftTitleId = StringIds.STRING_CANCEL,
-                //AboveHeaderAmount = 6000,
-                //AboveHeaderTitleId = StringIds.STRING_ACCESSCODE,
+                AboveHeaderAmount = 6000,
+                AboveHeaderTitleId = StringIds.STRING_ACCESSCODE,
             };
 
             var dialogNumber = new FixedKeyboardInputDialog(inputNumber, (obj) =>
@@ -9335,13 +9336,14 @@ namespace CloudBanking.UITestApp
 
             }, true, false, new UserDlgData()
             {
-                //GuestIcon = GlobalUserRec.lszPicture,
-                //GuestName = GlobalUserRec.lszUserName
+                GuestIcon = "trisha_barnett.png",
+                GuestName = "Trisha Barnett",
+                InputTitle = StringIds.STRING_ENTER_ACCESS_PASSCODE,
             });
 #endif
         }
 
-        void ShowLogonDialog()
+        void ShowLogonDialog(DialogCase dialogCase)
         {
 #if true
             var pLogonData = new LogonDlgData()
@@ -9358,6 +9360,20 @@ namespace CloudBanking.UITestApp
                 PasswordLabel = StringIds.STRING_ADMINISTRATOR_CODE,
                 CorrectPasscode = "1234"
             };
+
+            switch(dialogCase)
+            {
+                case DialogCase.CASE1:
+                    pLogonData.IsShowLoginModeButtons = true;
+                    break;
+                case DialogCase.CASE2:
+                    pLogonData.IsShowLoginModeButtons = false;
+                    break;
+                case DialogCase.CASE3:
+                    pLogonData.IsShowLoginModeButtons = false;
+                    break;
+
+            }
 
             DialogBuilder.Show(IPayDialog.LOGON_DIALOG, StringIds.STRING_ACCESSCODE, null, true, false, pLogonData, false);
 #endif
@@ -9445,7 +9461,7 @@ namespace CloudBanking.UITestApp
 
         void ShowGiftMessage(DialogCase dialogCase)
         {
-#if false
+#if true
             var titleId = StringIds.STRING_GIFT_CARD;
             long lBalance = 13800;
 

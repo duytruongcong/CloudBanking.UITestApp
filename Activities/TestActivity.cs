@@ -12,6 +12,7 @@ using CloudBanking.Printing;
 using CloudBanking.Repositories;
 using CloudBanking.ServiceLocators;
 using CloudBanking.ShellContainers;
+using CloudBanking.UI;
 using CloudBanking.Utilities;
 using Plugin.CurrentActivity;
 
@@ -671,6 +672,17 @@ namespace CloudBanking.UITestApp
         
         private void InitCustomerDetailFlowData()
         {
+
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"PassportDetailDialog",
+                RightIconResName = "",
+                ItemAction = new Action(() =>
+                {
+                    ShowPreAuthIdPhotoDetail();
+                })
+            });
+
             _lData.Add(new ScreenViewModel()
             {
                 Title = $"CustomerDetailsDialog",
@@ -713,15 +725,15 @@ namespace CloudBanking.UITestApp
             //});
 
 
-            //_lData.Add(new ScreenViewModel()
-            //{
-            //    Title = $"CustomerDetailsMenuDialog Common",
-            //    RightIconResName = "",
-            //    ItemAction = new Action(() =>
-            //    {
-            //        ShowCommonCustomerDetailsMenu();
-            //    })
-            //});
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"CustomerDetailsMenuDialog Common",
+                RightIconResName = "",
+                ItemAction = new Action(() =>
+                {
+                    ShowCommonCustomerDetailsMenu();
+                })
+            });
         }
 
         private void InitPurchaseMainFlowData()
@@ -1143,7 +1155,7 @@ namespace CloudBanking.UITestApp
       
         void InitRequestCardData()
         {
-#if false
+#if true
             #region RequestCardDialog
             _lData.Add(new ScreenViewModel()
             {
@@ -1374,7 +1386,7 @@ namespace CloudBanking.UITestApp
             #endregion
 #endif
 
-#if true //test again for a8900 + a920pro
+#if false //test again for a8900 + a920pro
             #region LogonDialog 
 
             _lData.Add(new ScreenViewModel()
@@ -1429,7 +1441,7 @@ namespace CloudBanking.UITestApp
             #endregion
 #endif
 
-#if false //test again for a8900 + a920pro
+#if true //test again for a8900 + a920pro
             #region GetAmountDialog
 
             _lData.Add(new ScreenViewModel()
@@ -2014,17 +2026,17 @@ namespace CloudBanking.UITestApp
 #endif
 
 
-#if false    //test again for a8900 + a920pro
+#if true    //test again for a8900 + a920pro
 
             #region EnterPin
 
             _lData.Add(new ScreenViewModel()
             {
-                Title = $"EnterPlanTextPinDialog",
+                Title = $"EnterPlainTextPinDialog",
                 RightIconResName = "",
                 ItemAction = new Action(() =>
                 {
-                    ShowEnterPlanTextPinDialog();
+                    ShowEnterPlainTextPinDialog();
                 })
             });
 
@@ -2311,6 +2323,57 @@ namespace CloudBanking.UITestApp
 #if true   //  
 
             #region Preauth Flow
+            
+
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"PreAuthCompleteConfirmationDialog",
+                RightIconResName = "",
+                ItemAction = new Action(() =>
+                {
+                    PreAuthCompleteConfirmation();
+                })
+            });
+
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"PreAuthCompletePreAuthDetailsDialog",
+                RightIconResName = "",
+                ItemAction = new Action(() =>
+                {
+                    ShowPreAuthCompletePreAuthDetailsDialog();
+                })
+            });
+
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"GeneratePreauthQrCodeDialog",
+                RightIconResName = "",
+                ItemAction = new Action(() =>
+                {
+                    ShowGeneratePreauthQrCodeDialog();
+                })
+            });
+
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"IdPhotoCaptureDialog",
+                RightIconResName = "",
+                ItemAction = new Action(() =>
+                {
+                    PreAuthIdPhotoCapture();
+                })
+            });
+
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"PreAuthReferencesDialog",
+                RightIconResName = "",
+                ItemAction = new Action(() =>
+                {
+                    ShowCommonCustomerDetailsMenu_PreAuthReferencesDialog();
+                })
+            });
 
             ////not used, khong co trong app
 #if false
@@ -2704,6 +2767,16 @@ namespace CloudBanking.UITestApp
 #if true    //    
 
             #region Settlement & Reprint
+
+            _lData.Add(new ScreenViewModel()
+            {
+                Title = $"SearchPaymentByRRNDialog",
+                RightIconResName = "",
+                ItemAction = new Action(() =>
+                {
+                    ShowSearchPaymentByRRNDialog();
+                })
+            });
 
             _lData.Add(new ScreenViewModel()
             {
@@ -4134,19 +4207,20 @@ namespace CloudBanking.UITestApp
 
             //InitReportFlowData();//test again for a8900 + a920pro
 
-            InitRefundFlowData();//test again for a8900 + a920pro
+            //InitRefundFlowData();//test again for a8900 + a920pro
 
-            //InitPreauthFlowData(); //test again for a8900 + a920pro
+            InitPreauthFlowData(); //test again for a8900 + a920pro
 
             //InitMotoFlowData();//test again for a8900 + a920pro
 
             //InitSettleReprintFlowData();//  done for a8900
 
+            //InitCustomerDetailFlowData(); //CustomerDetail// 
+
             //InitDonationFlowData();//  // 
 
             //InitSplitPayData(); // SplitPay Flow 
 
-            //InitCustomerDetailFlowData(); //CustomerDetail// 
 
             //InitMutiTenderFlowData(); //MutiTender
 

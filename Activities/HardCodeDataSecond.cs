@@ -7,6 +7,7 @@ using CloudBanking.ShellContainers;
 using CloudBanking.ShellModels;
 using CloudBanking.Utilities;
 using Java.Util;
+using Org.BouncyCastle.Asn1.X500;
 using System;
 using System.Collections.Generic;
 using static CloudBanking.Utilities.UtilEnum;
@@ -140,7 +141,7 @@ namespace CloudBanking.UITestApp
 #endif
         }
 
-        void ShowEnterPlanTextPinDialog()
+        void ShowEnterPlainTextPinDialog()
         {
 #if true
             EnterPlainTextPinDlgData dlgData = new EnterPlainTextPinDlgData();
@@ -160,7 +161,7 @@ namespace CloudBanking.UITestApp
 
             DialogBuilder.Show(IPayDialog.PLAIN_TEXT_ENTER_PIN_DIALOG, StringIds.STRING_ENTER_PIN, (result, args) =>
             {
-                //EnterPlanTextPinDialog
+                //EnterPlainTextPinDialog
             }, true, false, dlgData);
 #endif
         }
@@ -964,5 +965,224 @@ namespace CloudBanking.UITestApp
             }, true, false, refundAlipayWechatDlgData, fAlipay, fManual);
 
         }
+
+        void ShowCommonCustomerDetailsMenu_PreAuthReferencesDialog()
+        {
+            CustomerDetailsContext context = new CustomerDetailsContext()
+            {
+                Amount = 13800,
+                AmountTitleId = StringIds.STRING_PURCHASE,
+                TransactionTypeTitleId = StringIds.STRING_PURCHASE,
+                ReferenceNumber = "1234567890",
+                ReferenceType = 1,
+                FunctionType = FunctionType.Refund
+            };
+
+            var data = new ReferenceAndButtonsDlgData()
+            {
+                Amount = context.Amount,
+                AmountTitleId = context.AmountTitleId,
+                TransactionTypeTitleId = context.TransactionTypeTitleId,
+                ReferenceNumber = context.ReferenceNumber ?? string.Empty,
+                ReferenceType = context.ReferenceType,
+                ReferenceVMs = DataHelper.GetReferenceVMs(),
+                FunctionButtons = new List<SelectButton>()
+                {
+                    new SelectButton()
+                    {
+                        Title = StringIds.STRING_NOTES_DETAILS,
+                        idImage = IconIds.VECTOR_CUSTOMER_COMMENTS,
+                        iCommand = GlobalResource.NOTE_BUTTON
+                    },
+                    new SelectButton()
+                    {
+                        Title = StringIds.STRING_CUSTOMER_ID,
+                        idImage = IconIds.VECTOR_CUSTOMER_DETAILS_GRAY_BG,
+                        iCommand = GlobalResource.PREAUTH_ID_PHOTO_BUTTON
+                    },
+                    new SelectButton()
+                    {
+                        Title = StringIds.STRING_REFERENCE_DETAILS,
+                        idImage = IconIds.VECTOR_PRE_AUTH_REFERENCES,
+                        iCommand = GlobalResource.REFERENCE_BUTTON
+                    }
+                }
+            };
+
+            if (context.FunctionType == FunctionType.Refund)
+            {
+                data.FunctionButtons.Add(new SelectButton()
+                {
+                    Title = StringIds.STRING_REFUND_REASON,
+                    idImage = IconIds.VECTOR_REFUND_REASON,
+                    iCommand = GlobalResource.REFUND_REASON_BUTTON
+                });
+            }
+
+            DialogBuilder.Show(IPayDialog.PREAUTH_REFERENCES_DIALOG, StringIds.STRING_CUSTOMER_DETAILS, (iResult, args) =>
+            {
+                //PreAuthReferencesDialog
+            }, true, false, data);
+        }
+
+        void ShowPreAuthIdPhotoDetail()
+        {
+            string titleId = StringIds.STRING_CUSTOMER_ID;
+            string frontPhotoFilePath = "";
+            string backPhotoFilePath = "";
+            bool isPassport = false;
+            bool isReadOnly = false;
+
+            DialogBuilder.Show(IPayDialog.PREAUTH_ID_PHOTO_DETAIL_DIALOG, titleId, (iResult, args) =>
+            {
+                //PassportDetailDialog
+            }, true, false,
+                frontPhotoFilePath,
+                backPhotoFilePath,
+                IconIds.VECTOR_ID_PHOTO_CAMERA,
+                isPassport,
+                isReadOnly);
+        }
+
+        void ShowSearchPaymentByRRNDialog()
+        {
+            DialogBuilder.Show(IPayDialog.SEARCH_PAYMENT_BY_RNN_DIALOG, StringIds.STRING_RECEIPT_REPRINT, (result, args) =>
+            {
+
+                //SearchPaymentByRRNDialog
+            }, true, false);
+        }
+
+        void PreAuthIdPhotoCapture()
+        {
+            string titleId = StringIds.STRING_CAPTURE_PHOTO_ID;
+            string subtitleId = StringIds.STRING_PHOTO_FRONT_ID;
+            string currentFilePath = "";
+
+            DialogBuilder.Show(IPayDialog.PREAUTH_ID_PHOTO_CAPTURE_DIALOG, titleId, (iResult, args) =>
+            {
+                //IdPhotoCaptureDialog
+            }, true, false, currentFilePath, SmartDevice.IsEmulator, subtitleId);
+        }
+
+        void ShowGeneratePreauthQrCodeDialog()
+        {
+            GeneratePreauthQrCodeDlgData data = new GeneratePreauthQrCodeDlgData()
+            {
+                Referecne = "1234",
+                AuthCode = "4321",
+
+                Amount = 13800,
+
+                ListItems = new List<ResultViewModel>()
+                {
+                    new ResultViewModel()
+                    {
+                         Title = StringIds.STRING_CREATED,
+                         Value = (Localize.GetLocalizedDateTimeString(DateTime.MinValue,GlobalConstants.FORMAT_DATE_DD_MMM_YYYY_HH_MM)),
+                    },
+                    new ResultViewModel() { IsActualTitle = false, Title = StringIds.STRING_CUSTOMER, Value = "David"},
+                }
+            };
+
+            switch (GlobalResource.FNC_PRE_AUTH_INCREMENT)
+            {
+                case GlobalResource.FNC_PRE_AUTH_INCREMENT:
+
+                    data.FunctionTypeStringId = StringIds.STRING_TOP_UP;
+
+                    data.ListItems.Insert(0, new ResultViewModel()
+                    {
+                        Title = StringIds.STRING_ORIGINAL_AMOUNT,
+                        Value = "$1380"
+                    });
+
+                    data.ListItems.Insert(0, new ResultViewModel()
+                    {
+                        Title = StringIds.STRING_AMOUNT,
+                        Value = "$1380"
+                    });
+
+                    data.Amount = 13800;
+
+                    break;
+
+                case GlobalResource.FNC_PREAUTHINQUIRY_BUTTON:
+                    // this will need to be it's own dialog using html from the gateway response
+
+                    data.FunctionTypeStringId = StringIds.STRING_PRE_AUTH;
+
+                    break;
+
+                case GlobalResource.FNC_PREAUTH_BUTTON:
+
+                    data.FunctionTypeStringId = StringIds.STRING_PRE_AUTH;
+
+                    break;
+            }
+
+            var qrCodeBase64 = string.Empty;
+
+            DialogBuilder.Show(IPayDialog.GENERATE_PREAUTH_QRCODE_DIALOG, data.FunctionTypeStringId, (Result, args) =>
+            {
+                //GeneratePreauthQrCodeDialog
+            }, true, false, data);
+        }
+
+        void ShowPreAuthCompletePreAuthDetailsDialog()
+        {
+            string dlgTitle = string.Empty;
+
+            var data = new PreAuthCompletePreAuthDetailsDlgData()
+            {
+                Status = UtilEnum.PaymentStatus.Approved,
+                CreatedBy = DateTime.Now.ToXDateTime(),
+                Amount = 13800,
+                AuthCode = "1234",
+                OriginalCardType = "AMEX",
+                OriginalLastFourDigitCardNumber = "****4567",
+                LastFourDigitCardNumber = $"****4567",
+                Reference = 1,
+                ReferenceNumber = "3456",
+                STAN = "123",
+                TRV = "345",
+                RRNNumber = "678987",
+                TransactionReferenceValue = "1234",
+                TransactionId = "3365",
+                TruncatedCardNumber = "5689776",
+                Balance = 5000,
+                CustomerName = "Bob Smith",
+                ProcessorName = "WPAY"
+            };
+
+            dlgTitle = StringIds.STRING_PRE_AUTH_COMPLETION_INQUIRY;
+            data.BottomRightBtnTitleId = StringIds.STRING_PRINT;
+
+            DialogBuilder.Show(IPayDialog.PREAUTH_COMPLETE_PREAUTH_DETAILS_DIALOG, dlgTitle, (iResult, args) =>
+            {
+                //PreAuthCompletePreAuthDetailsDialog
+            }, true, false, data);
+        }
+
+        void PreAuthCompleteConfirmation()
+        {
+            var data = new PreAuthCompleteConfirmationDlgData()
+            {
+                EndCardNumber = "4567",
+                CardHolder = "David Smith",
+                Amount = 13800,
+                Tip = 0,
+                CardType = CARDTYPE.CARD_AMEX
+            };
+
+
+            DialogBuilder.Show(IPayDialog.PREAUTH_COMPLETE_CONFIRMATION_DIALOG, StringIds.STRING_CONFIRMATION, (iResult, args) =>
+            {
+                //PreAuthCompleteConfirmationDialog
+            }, true, false, data);
+        }
+
+        //end here
+
     }
 }

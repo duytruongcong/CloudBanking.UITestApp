@@ -391,7 +391,7 @@ namespace CloudBanking.UITestApp
                 },
             };
 
-            RequestDlgData.fNoPresentCard = true;// change to show difference case
+            RequestDlgData.fNoPresentCard = false;// change to show difference case
             RequestDlgData.pInitProcessData = pInitProcessData;
             //RequestDlgData.fMultiplePayments = false;
             RequestDlgData.fCanCancel = true;

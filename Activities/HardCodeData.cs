@@ -38,7 +38,7 @@ namespace CloudBanking.UITestApp
             {
                 case TrasactionCase.GiftRechargeOne:
                     DlgData.PrintStage = printStage;
-                    DlgData.HeaderTitleStringId = StringIds.STRING_GIFT_CARD;
+                    //DlgData.HeaderTitleStringId = StringIds.STRING_GIFT_CARD;
                     DlgData.lpszAboveMainString = StringIds.STRING_RECHARGE.GetString().ToUpperInvariant();
                     DlgData.IdBitmap = GlobalResource.MB_ICONAPPROVAL_BMP;
                     DlgData.lszMainString = Localize.GetString(StringIds.STRING_ACCEPTED);
@@ -50,7 +50,7 @@ namespace CloudBanking.UITestApp
 
                 case TrasactionCase.GiftRechargeTwo:
                     DlgData.PrintStage = printStage;
-                    DlgData.HeaderTitleStringId = StringIds.STRING_RECHARGE_PAYMENT;
+                    //DlgData.HeaderTitleStringId = StringIds.STRING_RECHARGE_PAYMENT;
                     DlgData.lpszAboveMainString = StringIds.STRING_RECHARGE_PAYMENT.GetString().ToUpperInvariant();
                     DlgData.IdBitmap = GlobalResource.MB_ICONAPPROVAL_BMP;
                     DlgData.lszMainString = Localize.GetString(StringIds.STRING_ACCEPTED);
@@ -63,7 +63,7 @@ namespace CloudBanking.UITestApp
 
                 case TrasactionCase.GiftActiveRecharge_accepted:
                     DlgData.PrintStage = printStage;
-                    DlgData.HeaderTitleStringId = StringIds.STRING_GIFT_CARD;
+                    //DlgData.HeaderTitleStringId = StringIds.STRING_GIFT_CARD;
                     DlgData.lpszAboveMainString = StringIds.STRING_GIFT_CARD_ACTIVATE;
                     DlgData.IdBitmap = GlobalResource.MB_ICONAPPROVAL_BMP;
                     DlgData.lszMainString = Localize.GetString(StringIds.STRING_ACCEPTED);
@@ -75,7 +75,7 @@ namespace CloudBanking.UITestApp
 
                 case TrasactionCase.GiftActiveRecharge_declined:
                     DlgData.PrintStage = printStage;
-                    DlgData.HeaderTitleStringId = StringIds.STRING_GIFT_CARD;
+                    //DlgData.HeaderTitleStringId = StringIds.STRING_GIFT_CARD;
                     DlgData.lpszAboveMainString = StringIds.STRING_GIFT_CARD_ACTIVATE;
                     DlgData.IdBitmap = GlobalResource.MB_ICONDECLINED_BMP;
                     DlgData.lszMainString = Localize.GetString(StringIds.STRING_EMVSTD_DECLINED);
@@ -86,7 +86,7 @@ namespace CloudBanking.UITestApp
 
                 case TrasactionCase.GiftActive_accepted:
                     DlgData.PrintStage = printStage;
-                    DlgData.HeaderTitleStringId = StringIds.STRING_GIFT_CARD;
+                    //DlgData.HeaderTitleStringId = StringIds.STRING_GIFT_CARD;
                     DlgData.lpszAboveMainString = StringIds.STRING_GIFT_CARD_ACTIVATE;
                     DlgData.IdBitmap = GlobalResource.MB_ICONAPPROVAL_BMP;
                     DlgData.lszMainString = Localize.GetString(StringIds.STRING_ACCEPTED);
@@ -98,7 +98,7 @@ namespace CloudBanking.UITestApp
 
                 case TrasactionCase.BalanceInquire:
                     DlgData.PrintStage = printStage;
-                    DlgData.HeaderTitleStringId = StringIds.STRING_BALANCE_ENQUIRY;
+                    //DlgData.HeaderTitleStringId = StringIds.STRING_BALANCE_ENQUIRY;
                     DlgData.lpszAboveMainString = StringIds.STRING_RECHARGE_PAYMENT.GetString().ToUpperInvariant();
                     DlgData.IdBitmap = GlobalResource.MB_ICONAPPROVAL_BMP;
                     DlgData.lszMainString = Localize.GetString(StringIds.STRING_ACCEPTED);
@@ -118,7 +118,7 @@ namespace CloudBanking.UITestApp
 
                 case TrasactionCase.PreAuthCancel:
                     DlgData.PrintStage = printStage;
-                    DlgData.HeaderTitleStringId = StringIds.STRING_PRE_AUTH_CANCEL;
+                    //DlgData.HeaderTitleStringId = StringIds.STRING_PRE_AUTH_CANCEL;
                     DlgData.lpszAboveMainString = StringIds.STRING_PRE_AUTH_CANCEL.GetString().ToUpperInvariant();
                     DlgData.IdBitmap = GlobalResource.MB_ICONAPPROVAL_BMP;
                     DlgData.lszMainString = Localize.GetString(StringIds.STRING_ACCEPTED);
@@ -138,7 +138,7 @@ namespace CloudBanking.UITestApp
 
                 case TrasactionCase.Purchase:
                     DlgData.PrintStage = printStage;
-                    DlgData.HeaderTitleStringId = StringIds.STRING_PURCHASE;
+                    //DlgData.HeaderTitleStringId = StringIds.STRING_PURCHASE;
                     DlgData.lpszAboveMainString = StringIds.STRING_PURCHASE.GetString().ToUpperInvariant();
                     DlgData.IdBitmap = GlobalResource.MB_ICONAPPROVAL_BMP;
                     DlgData.lszMainString = Localize.GetString(StringIds.STRING_APPROVED);
@@ -158,7 +158,7 @@ namespace CloudBanking.UITestApp
 
                 case TrasactionCase.PreAuth:
                     DlgData.PrintStage = printStage;
-                    DlgData.HeaderTitleStringId = StringIds.STRING_PREAUTH;
+                    //DlgData.HeaderTitleStringId = StringIds.STRING_PREAUTH;
                     DlgData.lpszAboveMainString = StringIds.STRING_PREAUTH.GetString().ToUpperInvariant();
                     DlgData.IdBitmap = GlobalResource.MB_ICONAPPROVAL_BMP;
                     DlgData.lszMainString = Localize.GetString(StringIds.STRING_APPROVED);
@@ -390,6 +390,10 @@ namespace CloudBanking.UITestApp
                 {
                 },
             };
+
+            //RequestDlgData.RequestCardScreenType = RequestCardScreenType.OnlyPresentCard;
+            //RequestDlgData.RequestCardScreenType = RequestCardScreenType.Mixture;
+            RequestDlgData.RequestCardScreenType = RequestCardScreenType.NoPresentCard;
 
             RequestDlgData.fNoPresentCard = false;// change to show difference case
             RequestDlgData.pInitProcessData = pInitProcessData;
@@ -756,10 +760,6 @@ namespace CloudBanking.UITestApp
             }
 
             RequestDlgData.szTotalTitle = totalTitleId;
-
-            //RequestDlgData.RequestCardScreenType = RequestCardScreenType.OnlyPresentCard;
-            RequestDlgData.RequestCardScreenType = RequestCardScreenType.Mixture;
-            //RequestDlgData.RequestCardScreenType = RequestCardScreenType.NoPresentCard;
 
             var menuItems = new List<MenuDlgData>()
             {
@@ -2465,9 +2465,10 @@ namespace CloudBanking.UITestApp
             };
             data.pInitProcessData = initData;
 
-            var dialog4 = new SurchargeConfirmDialog(StringIds.STRING_SURCHARGE_CONFIRMATION, null, data);
-            dialog4.DialogStyle = DialogStyle.FULLSCREEN;
-            dialog4.Show(this);
+            DialogBuilder.Show(IShellDialog.SURCHARGECONFIRMATION_DIALOG, StringIds.STRING_CONFIRMATION, (iResult, args) =>
+            {
+                //SurchargeConfirmDialog
+            }, true, false, data);
         }
 
         void ShowAuthenticatingDialog()

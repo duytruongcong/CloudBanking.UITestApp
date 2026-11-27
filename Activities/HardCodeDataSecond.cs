@@ -8,8 +8,10 @@ using CloudBanking.ShellModels;
 using CloudBanking.Utilities;
 using Java.Util;
 using Org.BouncyCastle.Asn1.X500;
+using Org.BouncyCastle.Asn1.X509;
 using System;
 using System.Collections.Generic;
+using System.Text;
 using static CloudBanking.Utilities.UtilEnum;
 using Command = CloudBanking.Flow.Base.Command;
 
@@ -1171,7 +1173,7 @@ namespace CloudBanking.UITestApp
                 EndCardNumber = "4567",
                 CardHolder = "David Smith",
                 Amount = 13800,
-                Tip = 0,
+                Tip = 500,
                 CardType = CARDTYPE.CARD_AMEX
             };
 
